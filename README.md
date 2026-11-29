@@ -19,6 +19,7 @@ commands, evidence, and lessons learned.
 | **3. Learn the core** | [CE-001 – What Kubernetes and OpenShift actually solve](core-engineering/CE-001-what-kubernetes-and-openshift-solve.md) | Control loops; 11 real operational problems with mechanism and limits; plain-words layer for beginners; troubleshooting checklist |
 | | [CE-002 – A day in the life of an OpenShift platform engineer](core-engineering/CE-002-day-in-the-life-openshift-platform-engineer.md) | Ownership, daily/monthly/quarterly work, health-check commands, 7 production incidents, safe changes, what makes it senior |
 | **4. Then practise by topic** | [Revise by category](#revise-by-category) | Each topic's stories, hands-on drills, RCAs and reference notes in one place |
+| **5. Go to architect level** | [🏗️ Architect Track](architect-track/README.md) | 65 hands-on labs (L1 Administrator → L2 Engineer → L3 Specialist), 11 architect design documents and 5 capstones, each with injected failures, an RCA and an architect view |
 
 Once steps 1 to 3 are clear, the rest of the repo reads as practice and evidence for them.
 
@@ -93,6 +94,19 @@ A new one is added daily from the scenario bank. Each is a plan I run on my lab,
 |---|---|
 | [DO180 – real-world problem statements](scenarios/DO180-RCA-scenario-bank.md) | 77 break-fix scenarios across Ch 1–7, each to become an RCA |
 
+### 🏗️ Architect Track (administrator → architect)
+My long-term path to OpenShift architect: every lab is built, broken, fixed and explained on a real cluster, with an RCA and an architect view. See [architect-track/](architect-track/README.md).
+
+| Level | Labs | Focus |
+|---|---|---|
+| [L1 Administrator](architect-track/catalogue/L1-administrator.md) | AL-101 to AL-119 | EX280 skills at production depth |
+| [L2 Engineer](architect-track/catalogue/L2-engineer.md) | AL-201 to AL-227 | Installs, disconnected, identity, etcd, certificates, nodes, networking, logging, monitoring, OADP, upgrades, OpenShift 5 readiness |
+| [L3 Specialist](architect-track/catalogue/L3-specialist.md) | AL-301 to AL-319 | Virtualization and VMware exit, ACM fleet, GitOps at scale, ODF, ACS, hosted control planes, AI-ready platform |
+| [L4 Architect](architect-track/catalogue/L4-architect.md) | AD-01 to AD-11 | Design documents: HLD, LLD, decision records |
+| [Capstones](architect-track/catalogue/capstones.md) | CAP-1 to CAP-5 | End-to-end builds and a game day |
+
+Lab environments (shared cluster → single node → HA → multi-cluster): [LAB-ENVIRONMENTS.md](architect-track/LAB-ENVIRONMENTS.md).
+
 ### GitOps labs (OpenShift GitOps / Argo CD)
 Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomize, Helm, GitHub Actions, ApplicationSets, ACM/ACS. See [gitops/](gitops/README.md).
 
@@ -135,6 +149,7 @@ templates/   Blank templates used for every record
 gitops/      GitOps labs: Argo CD manifests and step-by-step guides
 core-engineering/  First-principles articles: problem → mechanism → limits → proof (living)
 drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-06)
+architect-track/   Administrator → architect: lab catalogue (AL-xxx), design docs (AD-xx), capstones, lab records
 ```
 
 ## Skills covered
