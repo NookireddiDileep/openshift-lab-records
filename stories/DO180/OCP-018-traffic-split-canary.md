@@ -44,7 +44,7 @@ Route split-app ────────┤
 6. **Rollback:** `oc set route-backends split-app v1-app=100 v2-app=0`.
 
 ## 5. Implementation
-Files: [`split-services.yaml`](../scripts/OCP-018/split-services.yaml) · [`canary.sh`](../scripts/OCP-018/canary.sh)
+Files: [`split-services.yaml`](../../scripts/OCP-018/split-services.yaml) · [`canary.sh`](../../scripts/OCP-018/canary.sh)
 ```bash
 oc apply -f split-services.yaml
 oc expose service/v1-app --name=split-app

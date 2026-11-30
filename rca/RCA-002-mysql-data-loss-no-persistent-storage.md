@@ -8,7 +8,7 @@
 | **Component** | Deployment `mysql-db` · storage · self-healing |
 | **Status** | Root cause confirmed; **fix validated** (PVC-backed deployment – see §11) |
 | **Time to detect / resolve** | immediate (test) / fix pending |
-| **Related story** | [OCP-011 – MySQL from a Docker image](../stories/OCP-011-mysql-database-from-docker-image.md) |
+| **Related story** | [OCP-011 – MySQL from a Docker image](../stories/DO180/OCP-011-mysql-database-from-docker-image.md) |
 
 ## 1. Problem statement
 After the `mysql-db` Pod was deleted (simulating a crash, eviction or node failure), the Deployment created a replacement Pod that started with an **empty database** – table `appdb.t` and its rows were gone.
@@ -112,6 +112,6 @@ $ ... -e "SELECT * FROM t;"
 ```
 | Preventive action | Status |
 |---|---|
-| PVC for every stateful workload's data path | **Validated** in [OCP-012](../stories/OCP-012-mysql-from-openshift-template.md) |
+| PVC for every stateful workload's data path | **Validated** in [OCP-012](../stories/DO180/OCP-012-mysql-from-openshift-template.md) |
 | Durability test in acceptance checklist | **Applied** in OCP-012 |
 

@@ -29,8 +29,8 @@ Once steps 1 to 3 are clear, the rest of the repo reads as practice and evidence
 |---|---|
 | [RCA-003 – App unreachable via Route, three faults](rca/RCA-003-route-unreachable-three-faults.md) | Layered troubleshooting: Route host → Service name → selector/labels, found one at a time |
 | [RCA-004 – Wrong tag, then CrashLoopBackOff](rca/RCA-004-image-tag-and-root-only-httpd.md) | Why root-only images break under OpenShift's random-UID `restricted-v2` SCC |
-| [OCP-017](stories/OCP-017-blue-green-deployment.md) / [OCP-018](stories/OCP-018-traffic-split-canary.md) – Blue-green & canary | Zero-error cutover, instant rollback and 80/20 weighted Routes |
-| [OCP-023 – HPA under load](stories/OCP-023-hpa-cpu-autoscaling.md) | Autoscaling proven with a load test, scale-up and scale-down |
+| [OCP-017](stories/DO180/OCP-017-blue-green-deployment.md) / [OCP-018](stories/DO180/OCP-018-traffic-split-canary.md) – Blue-green & canary | Zero-error cutover, instant rollback and 80/20 weighted Routes |
+| [OCP-023 – HPA under load](stories/DO180/OCP-023-hpa-cpu-autoscaling.md) | Autoscaling proven with a load test, scale-up and scale-down |
 
 ## Revise by category
 
@@ -38,14 +38,14 @@ Everything on one topic in one row: assigned stories, my own break-and-fix drill
 
 | Category | Stories | Drills | RCAs / runbooks | Reference | Course |
 |---|---|---|---|---|---|
-| **Workloads and self-healing** | [001](stories/OCP-001-bare-pod-no-self-heal.md) · [002](stories/OCP-002-deployment-self-heal.md) · [003](stories/OCP-003-scale-deployment.md) · [014](stories/OCP-014-daemonset-deployment.md) | — | — | [Pod failure states decoder](reference/pod-failure-states-decoder.md) | DO180 ch3–4 |
-| **Reliability: probes, limits, autoscaling** | [003](stories/OCP-003-scale-deployment.md) · [023](stories/OCP-023-hpa-cpu-autoscaling.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) | [RB-S18](runbooks/RB-S18-oomkilled-memory-limit-too-low.md) · [RB-S56](runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) · [RB-S57](runbooks/RB-S57-liveness-probe-checks-dependency.md) | [Pod failure states decoder](reference/pod-failure-states-decoder.md) | DO180 ch6 |
-| **Networking, Routes and traffic** | [008](stories/OCP-008-imagestream-trigger-and-route.md) · [015](stories/OCP-015-fix-app-unreachable-via-route.md) · [016](stories/OCP-016-ingress-default-controller.md) · [017](stories/OCP-017-blue-green-deployment.md) · [018](stories/OCP-018-traffic-split-canary.md) | [ND-01 to ND-06](drills/networking/README.md) | [RCA-003](rca/RCA-003-route-unreachable-three-faults.md) | [Network path decoder](reference/network-path-decoder.md) | DO180 ch4 · DO280 (NetworkPolicy, TLS) |
-| **Configuration: ConfigMaps and Secrets** | [021](stories/OCP-021-message-survives-restarts.md) | — | [RB-S42](runbooks/RB-S42-createcontainerconfigerror-missing-configmap-key.md) · [RB-S43](runbooks/RB-S43-configmap-updated-app-still-old-value.md) · [RB-S44](runbooks/RB-S44-secret-password-newline-or-double-base64.md) | — | DO180 ch5 |
-| **Storage and data** | [011](stories/OCP-011-mysql-database-from-docker-image.md) · [012](stories/OCP-012-mysql-from-openshift-template.md) · [013](stories/OCP-013-copy-data-pod-to-local.md) · [019](stories/OCP-019-static-pv-pvc-nfs.md) · [020](stories/OCP-020-dynamic-storage-etherpad.md) · [022](stories/OCP-022-statefulset-3-replicas.md) | next | [RCA-002](rca/RCA-002-mysql-data-loss-no-persistent-storage.md) | — | DO180 ch5 · DO280 |
-| **Images, builds and registries** | [004](stories/OCP-004-third-party-image-etherpad.md) · [005](stories/OCP-005-container-os-vs-node-kernel.md) · [007](stories/OCP-007-own-image-openshift-build.md) · [008](stories/OCP-008-imagestream-trigger-and-route.md) · [009](stories/OCP-009-copy-images-to-registry.md) · [010](stories/OCP-010-podman-build-push-internal-registry.md) | [IR-01, IR-02](drills/images-and-registries/README.md) | [RCA-001](rca/RCA-001-rootless-podman-subuid.md) · [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | [Container runtimes](reference/container-runtimes-overview.md) · [CRI-O](reference/cri-o-container-runtime.md) | DO180 ch3, ch7 |
-| **Releases and rollouts** | [008](stories/OCP-008-imagestream-trigger-and-route.md) · [017](stories/OCP-017-blue-green-deployment.md) · [018](stories/OCP-018-traffic-split-canary.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) · [IR-02](drills/images-and-registries/IR-02-image-trigger-rollback-undone.md) | — | — | DO180 ch7 |
-| **Security: SCCs and the random UID** | [004](stories/OCP-004-third-party-image-etherpad.md) · [006](stories/OCP-006-exec-without-login.md) · [021](stories/OCP-021-message-survives-restarts.md) | — | [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | — | DO180 ch3 · DO280 |
+| **Workloads and self-healing** | [001](stories/DO180/OCP-001-bare-pod-no-self-heal.md) · [002](stories/DO180/OCP-002-deployment-self-heal.md) · [003](stories/DO180/OCP-003-scale-deployment.md) · [014](stories/DO180/OCP-014-daemonset-deployment.md) | — | — | [Pod failure states decoder](reference/pod-failure-states-decoder.md) | DO180 ch3–4 |
+| **Reliability: probes, limits, autoscaling** | [003](stories/DO180/OCP-003-scale-deployment.md) · [023](stories/DO180/OCP-023-hpa-cpu-autoscaling.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) | [RB-S18](runbooks/RB-S18-oomkilled-memory-limit-too-low.md) · [RB-S56](runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) · [RB-S57](runbooks/RB-S57-liveness-probe-checks-dependency.md) | [Pod failure states decoder](reference/pod-failure-states-decoder.md) | DO180 ch6 |
+| **Networking, Routes and traffic** | [008](stories/DO180/OCP-008-imagestream-trigger-and-route.md) · [015](stories/DO180/OCP-015-fix-app-unreachable-via-route.md) · [016](stories/DO180/OCP-016-ingress-default-controller.md) · [017](stories/DO180/OCP-017-blue-green-deployment.md) · [018](stories/DO180/OCP-018-traffic-split-canary.md) | [ND-01 to ND-06](drills/networking/README.md) | [RCA-003](rca/RCA-003-route-unreachable-three-faults.md) | [Network path decoder](reference/network-path-decoder.md) | DO180 ch4 · DO280 (NetworkPolicy, TLS) |
+| **Configuration: ConfigMaps and Secrets** | [021](stories/DO180/OCP-021-message-survives-restarts.md) | — | [RB-S42](runbooks/RB-S42-createcontainerconfigerror-missing-configmap-key.md) · [RB-S43](runbooks/RB-S43-configmap-updated-app-still-old-value.md) · [RB-S44](runbooks/RB-S44-secret-password-newline-or-double-base64.md) | — | DO180 ch5 |
+| **Storage and data** | [011](stories/DO180/OCP-011-mysql-database-from-docker-image.md) · [012](stories/DO180/OCP-012-mysql-from-openshift-template.md) · [013](stories/DO180/OCP-013-copy-data-pod-to-local.md) · [019](stories/DO180/OCP-019-static-pv-pvc-nfs.md) · [020](stories/DO180/OCP-020-dynamic-storage-etherpad.md) · [022](stories/DO180/OCP-022-statefulset-3-replicas.md) | next | [RCA-002](rca/RCA-002-mysql-data-loss-no-persistent-storage.md) | — | DO180 ch5 · DO280 |
+| **Images, builds and registries** | [004](stories/DO180/OCP-004-third-party-image-etherpad.md) · [005](stories/DO180/OCP-005-container-os-vs-node-kernel.md) · [007](stories/DO180/OCP-007-own-image-openshift-build.md) · [008](stories/DO180/OCP-008-imagestream-trigger-and-route.md) · [009](stories/DO180/OCP-009-copy-images-to-registry.md) · [010](stories/DO180/OCP-010-podman-build-push-internal-registry.md) | [IR-01, IR-02](drills/images-and-registries/README.md) | [RCA-001](rca/RCA-001-rootless-podman-subuid.md) · [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | [Container runtimes](reference/container-runtimes-overview.md) · [CRI-O](reference/cri-o-container-runtime.md) | DO180 ch3, ch7 |
+| **Releases and rollouts** | [008](stories/DO180/OCP-008-imagestream-trigger-and-route.md) · [017](stories/DO180/OCP-017-blue-green-deployment.md) · [018](stories/DO180/OCP-018-traffic-split-canary.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) · [IR-02](drills/images-and-registries/IR-02-image-trigger-rollback-undone.md) | — | — | DO180 ch7 |
+| **Security: SCCs and the random UID** | [004](stories/DO180/OCP-004-third-party-image-etherpad.md) · [006](stories/DO180/OCP-006-exec-without-login.md) · [021](stories/DO180/OCP-021-message-survives-restarts.md) | — | [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | — | DO180 ch3 · DO280 |
 | **Platform and architecture** | — | — | — | [OpenShift architecture](reference/openshift-architecture.md) · [OpenShift vs Kubernetes](reference/openshift-vs-kubernetes-architecture.md) · [etcd quorum](reference/etcd-quorum.md) · [ARCH-001](reference/ARCH-001-upi-15-host-reference-architecture.md) · [CE-001](core-engineering/CE-001-what-kubernetes-and-openshift-solve.md) · [CE-002](core-engineering/CE-002-day-in-the-life-openshift-platform-engineer.md) | DO280 · DO380 |
 | **GitOps** | — | [GitOps labs](gitops/README.md) | — | — | DO380 |
 
@@ -54,29 +54,29 @@ Everything on one topic in one row: assigned stories, my own break-and-fix drill
 ### Stories (planned work)
 | ID | Title | Area | Status |
 |---|---|---|---|
-| [OCP-001](stories/OCP-001-bare-pod-no-self-heal.md) | Deploy app-01 as a bare Pod (no self-healing) | Workloads · Security | Done |
-| [OCP-002](stories/OCP-002-deployment-self-heal.md) | Deploy app-02 as a Deployment (self-healing) | Workloads · Deployments | Done |
-| [OCP-003](stories/OCP-003-scale-deployment.md) | Scale app-02 from 1 to 2 (declarative) + drift demo | Scaling · GitOps practices | Done |
-| [OCP-004](stories/OCP-004-third-party-image-etherpad.md) | Deploy a third-party image (Etherpad) under restricted-v2 | Image assessment · Security | Done |
-| [OCP-005](stories/OCP-005-container-os-vs-node-kernel.md) | Log in to app-03, check OS – container userland vs node kernel | Troubleshooting · Fundamentals | Done |
-| [OCP-006](stories/OCP-006-exec-without-login.md) | Get /etc/passwd without logging in – CRI-O and the random UID | Troubleshooting · Runtime | Done |
-| [OCP-007](stories/OCP-007-own-image-openshift-build.md) | Build my own image in OpenShift and deploy it (app-04) | Builds · ImageStreams | Done |
-| [OCP-008](stories/OCP-008-imagestream-trigger-and-route.md) | Rebuild → automatic redeploy (ImageStream trigger) + Route | Builds · Rollouts · Routes | Done |
-| [OCP-009](stories/OCP-009-copy-images-to-registry.md) | Copy images into my registry (mirror, skopeo, import-image) | Registries · Mirroring | Done |
-| [OCP-010](stories/OCP-010-podman-build-push-internal-registry.md) | podman build → push to internal registry → deploy (new-app vs create deployment) | Image build · Registry | Done |
-| [OCP-011](stories/OCP-011-mysql-database-from-docker-image.md) | MySQL from a Docker image – Secret, SQL proof, durability test | Stateful apps · Secrets | Done |
-| [OCP-012](stories/OCP-012-mysql-from-openshift-template.md) | MySQL from an OpenShift Template – PVC, probes, data survives | Templates · Storage | Done |
-| [OCP-013](stories/OCP-013-copy-data-pod-to-local.md) | Copy data Pod → local: oc cp, oc rsync, DB backup + restore drill | Data movement · Backup | Done |
-| [OCP-014](stories/OCP-014-daemonset-deployment.md) | Application deployment using a DaemonSet – one Pod per node | DaemonSets · Scheduling | Done |
-| [OCP-015](stories/OCP-015-fix-app-unreachable-via-route.md) | Fix app unreachable over its Route URL (shared cluster) → RCA-003 | Routes · Troubleshooting | Done |
-| [OCP-016](stories/OCP-016-ingress-default-controller.md) | Create and access an app through Ingress (default ingress controller) | Networking · Ingress | Done |
-| [OCP-017](stories/OCP-017-blue-green-deployment.md) | Blue-Green deployment – Route switch, zero errors, instant rollback | Release strategies · Routes | Done |
-| [OCP-018](stories/OCP-018-traffic-split-canary.md) | Split traffic v1 80% / v2 20% – weighted Route (canary) | Release strategies · Routes | Done |
-| [OCP-019](stories/OCP-019-static-pv-pvc-nfs.md) | Static 1Gi NFS PV + PVC bound to a Pod | Storage · Static provisioning | Done |
-| [OCP-020](stories/OCP-020-dynamic-storage-etherpad.md) | Allocate 1Gi dynamic storage to an app – Etherpad data now survives restarts | Storage · Dynamic provisioning | Done |
-| [OCP-021](stories/OCP-021-message-survives-restarts.md) | Required message survives Pod deletes/restarts – ConfigMap (+ RCA-004) | ConfigMaps · SCC | Done |
-| [OCP-022](stories/OCP-022-statefulset-3-replicas.md) | StatefulSet, 3 replicas, 1Gi RWO PVC each (default StorageClass) | StatefulSets · Storage | Done |
-| [OCP-023](stories/OCP-023-hpa-cpu-autoscaling.md) | HPA min 2 / max 5 at 60% CPU – load test, scale up and down | Autoscaling · HPA | Done |
+| [OCP-001](stories/DO180/OCP-001-bare-pod-no-self-heal.md) | Deploy app-01 as a bare Pod (no self-healing) | Workloads · Security | Done |
+| [OCP-002](stories/DO180/OCP-002-deployment-self-heal.md) | Deploy app-02 as a Deployment (self-healing) | Workloads · Deployments | Done |
+| [OCP-003](stories/DO180/OCP-003-scale-deployment.md) | Scale app-02 from 1 to 2 (declarative) + drift demo | Scaling · GitOps practices | Done |
+| [OCP-004](stories/DO180/OCP-004-third-party-image-etherpad.md) | Deploy a third-party image (Etherpad) under restricted-v2 | Image assessment · Security | Done |
+| [OCP-005](stories/DO180/OCP-005-container-os-vs-node-kernel.md) | Log in to app-03, check OS – container userland vs node kernel | Troubleshooting · Fundamentals | Done |
+| [OCP-006](stories/DO180/OCP-006-exec-without-login.md) | Get /etc/passwd without logging in – CRI-O and the random UID | Troubleshooting · Runtime | Done |
+| [OCP-007](stories/DO180/OCP-007-own-image-openshift-build.md) | Build my own image in OpenShift and deploy it (app-04) | Builds · ImageStreams | Done |
+| [OCP-008](stories/DO180/OCP-008-imagestream-trigger-and-route.md) | Rebuild → automatic redeploy (ImageStream trigger) + Route | Builds · Rollouts · Routes | Done |
+| [OCP-009](stories/DO180/OCP-009-copy-images-to-registry.md) | Copy images into my registry (mirror, skopeo, import-image) | Registries · Mirroring | Done |
+| [OCP-010](stories/DO180/OCP-010-podman-build-push-internal-registry.md) | podman build → push to internal registry → deploy (new-app vs create deployment) | Image build · Registry | Done |
+| [OCP-011](stories/DO180/OCP-011-mysql-database-from-docker-image.md) | MySQL from a Docker image – Secret, SQL proof, durability test | Stateful apps · Secrets | Done |
+| [OCP-012](stories/DO180/OCP-012-mysql-from-openshift-template.md) | MySQL from an OpenShift Template – PVC, probes, data survives | Templates · Storage | Done |
+| [OCP-013](stories/DO180/OCP-013-copy-data-pod-to-local.md) | Copy data Pod → local: oc cp, oc rsync, DB backup + restore drill | Data movement · Backup | Done |
+| [OCP-014](stories/DO180/OCP-014-daemonset-deployment.md) | Application deployment using a DaemonSet – one Pod per node | DaemonSets · Scheduling | Done |
+| [OCP-015](stories/DO180/OCP-015-fix-app-unreachable-via-route.md) | Fix app unreachable over its Route URL (shared cluster) → RCA-003 | Routes · Troubleshooting | Done |
+| [OCP-016](stories/DO180/OCP-016-ingress-default-controller.md) | Create and access an app through Ingress (default ingress controller) | Networking · Ingress | Done |
+| [OCP-017](stories/DO180/OCP-017-blue-green-deployment.md) | Blue-Green deployment – Route switch, zero errors, instant rollback | Release strategies · Routes | Done |
+| [OCP-018](stories/DO180/OCP-018-traffic-split-canary.md) | Split traffic v1 80% / v2 20% – weighted Route (canary) | Release strategies · Routes | Done |
+| [OCP-019](stories/DO180/OCP-019-static-pv-pvc-nfs.md) | Static 1Gi NFS PV + PVC bound to a Pod | Storage · Static provisioning | Done |
+| [OCP-020](stories/DO180/OCP-020-dynamic-storage-etherpad.md) | Allocate 1Gi dynamic storage to an app – Etherpad data now survives restarts | Storage · Dynamic provisioning | Done |
+| [OCP-021](stories/DO180/OCP-021-message-survives-restarts.md) | Required message survives Pod deletes/restarts – ConfigMap (+ RCA-004) | ConfigMaps · SCC | Done |
+| [OCP-022](stories/DO180/OCP-022-statefulset-3-replicas.md) | StatefulSet, 3 replicas, 1Gi RWO PVC each (default StorageClass) | StatefulSets · Storage | Done |
+| [OCP-023](stories/DO180/OCP-023-hpa-cpu-autoscaling.md) | HPA min 2 / max 5 at 60% CPU – load test, scale up and down | Autoscaling · HPA | Done |
 
 ### RCAs (incidents / break-fix)
 | ID | Title | Severity | Root cause |
@@ -141,7 +141,7 @@ Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomi
 
 ## Structure
 ```
-stories/     Jira-style tasks: requirement → plan → implementation → validation
+stories/     Jira-style tasks: requirement → plan → implementation → validation (one folder per course: DO180/ now, DO280/ next)
 rca/         Incident write-ups: problem → impact → timeline → root cause → fix → prevention
 runbooks/    Ready-to-run break-fix plans (daily); each graduates to an RCA once run
 reference/   Command banks and cheat sheets

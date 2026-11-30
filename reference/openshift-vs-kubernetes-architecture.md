@@ -77,7 +77,7 @@ This is the single biggest difference.
 > Deep dive: [Kubernetes architecture – worker node components](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/ARCHITECTURE.md) · [CRI-O container runtime](cri-o-container-runtime.md)
 
 - **Kubernetes:** any CRI runtime; containerd is the most common.
-- **OpenShift:** **CRI-O** only — a lightweight runtime built just for Kubernetes, versioned in lock-step with it. Debugging tool on the node is `crictl` (no `docker` command). See [OCP-006 – CRI-O and the random UID](../stories/OCP-006-exec-without-login.md).
+- **OpenShift:** **CRI-O** only — a lightweight runtime built just for Kubernetes, versioned in lock-step with it. Debugging tool on the node is `crictl` (no `docker` command). See [OCP-006 – CRI-O and the random UID](../stories/DO180/OCP-006-exec-without-login.md).
 
 ### 3.5 Networking and ingress
 
@@ -191,7 +191,7 @@ When the team wants full freedom of components, a lightweight or edge footprint,
 1. **Same app, two platforms.** Deploy `nginx` (the root-running image) on K3s and on OpenShift. It works on K3s and fails on OpenShift. Find the SCC in the pod annotation, then fix it with `nginxinc/nginx-unprivileged` instead of `anyuid`.
 2. **Operator reverts you.** Edit a deployment in `openshift-ingress` by hand (lab cluster only) and watch the Ingress Operator put it back. Then make the same change the right way through the `ingresscontroller` resource.
 3. **MachineConfig rollout.** Apply a small `MachineConfig` (e.g. a file under `/etc`) to the worker pool and watch `oc get mcp -w` cordon, drain and reboot nodes one by one.
-4. **Route vs Ingress.** Expose one service with `oc expose` and another with an `Ingress`; run `oc get route` and see both. Done in [OCP-016](../stories/OCP-016-ingress-default-controller.md).
+4. **Route vs Ingress.** Expose one service with `oc expose` and another with an `Ingress`; run `oc get route` and see both. Done in [OCP-016](../stories/DO180/OCP-016-ingress-default-controller.md).
 5. **Health first.** Before and after every lab, run `oc get co` and `oc get nodes` — make it a reflex.
 
 Do destructive labs only on your own cluster, never on a shared training cluster without permission.

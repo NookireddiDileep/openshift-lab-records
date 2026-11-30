@@ -40,7 +40,7 @@
 6. **Rollback:** local files can be deleted; the restore drill leaves the DB exactly as before.
 
 ## 5. Implementation
-Script: [`scripts/OCP-013/copy-from-pod.sh`](../scripts/OCP-013/copy-from-pod.sh)
+Script: [`scripts/OCP-013/copy-from-pod.sh`](../../scripts/OCP-013/copy-from-pod.sh)
 
 ## 6. Validation / evidence
 **1) `oc cp` – single file, checksum identical:**

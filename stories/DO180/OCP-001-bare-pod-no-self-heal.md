@@ -45,7 +45,7 @@ oc whoami
 oc new-project my-apps          # personal project; names must be DNS-1123 (no "_")
 oc project -q                   # my-apps
 ```
-Manifest: [`scripts/OCP-001/app-01-pod.yaml`](../scripts/OCP-001/app-01-pod.yaml)
+Manifest: [`scripts/OCP-001/app-01-pod.yaml`](../../scripts/OCP-001/app-01-pod.yaml)
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -131,7 +131,7 @@ pod "app-01" deleted
 | # | Observation | Cause | Action |
 |---|---|---|---|
 | 1 | `oc new-project` → `AlreadyExists` | Command re-run after the project had already been created | None – `oc project -q` confirmed I was in the right project |
-| 2 | **Pod Security warnings** on apply: `allowPrivilegeEscalation != false`, `unrestricted capabilities`, `runAsNonRoot != true`, `seccompProfile` not set | Namespace labels are `warn=restricted` and `audit=restricted` with **no `enforce` label** – violations are warned and audited, not blocked. My manifest didn't declare a `securityContext` | Hardened manifest [`app-01-pod-hardened.yaml`](../scripts/OCP-001/app-01-pod-hardened.yaml) – **validated: no warnings, admitted under `restricted-v2`** (see §6b) |
+| 2 | **Pod Security warnings** on apply: `allowPrivilegeEscalation != false`, `unrestricted capabilities`, `runAsNonRoot != true`, `seccompProfile` not set | Namespace labels are `warn=restricted` and `audit=restricted` with **no `enforce` label** – violations are warned and audited, not blocked. My manifest didn't declare a `securityContext` | Hardened manifest [`app-01-pod-hardened.yaml`](../../scripts/OCP-001/app-01-pod-hardened.yaml) – **validated: no warnings, admitted under `restricted-v2`** (see §6b) |
 | 3 | First Pod admitted with **SCC `anyuid`**; the hardened Pod got **`restricted-v2`** | `anyuid` is broadly available on this shared lab (via RBAC to the `default` SA of many tenant projects and to admin groups). My own project's `default` SA **cannot** use it (`oc auth can-i ... → no`), so the first Pod got `anyuid` through the **requesting user's** permissions – **confirmed:** my user is a member of a lab admin group that can use `anyuid` (`oc auth can-i use scc/anyuid → yes`). A bare Pod is created by the user directly, so the user's SCC access counts. Once the spec was already restricted-compliant, `restricted-v2` admitted it | Lesson: SCC selection depends on **who creates the Pod** (user vs. controller's service account) and on the Pod spec. In production, grant `anyuid` only to a dedicated SA, never broadly |
 | 4 | Pod scheduled on a **control-plane node** (`master-0`) | Lab is a compact cluster where control-plane nodes are also schedulable workers | None for lab; in production keep app workloads off control-plane nodes |
 

@@ -56,7 +56,7 @@ Environment:   NODE_VERSION=10.23.1, NODE_ENV=production
 ```
 Risk assessment before deploying: named (non-numeric) user + app writes under its working dir → **likely permission problems under a random UID**; 5-year-old image on Node 10 → **unpatched**.
 
-**Step 2 – deploy:** manifest [`scripts/OCP-004/app-03-deploy.yaml`](../scripts/OCP-004/app-03-deploy.yaml)
+**Step 2 – deploy:** manifest [`scripts/OCP-004/app-03-deploy.yaml`](../../scripts/OCP-004/app-03-deploy.yaml)
 ```bash
 oc apply -f app-03-deploy.yaml --dry-run=server
 oc apply -f app-03-deploy.yaml

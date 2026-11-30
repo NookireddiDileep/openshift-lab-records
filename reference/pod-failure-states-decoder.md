@@ -148,7 +148,7 @@ The `FailedScheduling` message is a per-node tally of **why** each node was reje
 - *"Nodes show 30% CPU usage, yet the pod is Pending for Insufficient cpu. Why?"* → "The scheduler counts **requests**, not usage. The nodes are fully *reserved* by requests even if they're idle. Right-size requests from real usage metrics."
 - *"How do you prevent this at scale?"* → "Capacity alerts on requested vs allocatable, ClusterAutoscaler/MachineAutoscaler where possible, quotas per team, and request right-sizing reviews."
 
-Related: [OCP-022](../stories/OCP-022-statefulset-3-replicas.md) (per-pod PVCs), [OCP-019](../stories/OCP-019-static-pv-pvc-nfs.md) (PV/PVC binding).
+Related: [OCP-022](../stories/DO180/OCP-022-statefulset-3-replicas.md) (per-pod PVCs), [OCP-019](../stories/DO180/OCP-019-static-pv-pvc-nfs.md) (PV/PVC binding).
 
 Upstream Kubernetes evidence (K3s, `kubectl`): [Scenario 03 Pending pod](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-13-production-troubleshooting/scenario-03-pending-pod/README.md), [Scenario 07 PVC Pending](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-13-production-troubleshooting/scenario-07-persistent-volume/README.md) in kubernetes-labs.
 
@@ -170,7 +170,7 @@ Upstream Kubernetes evidence (K3s, `kubectl`): [Scenario 03 Pending pod](https:/
 
 **L4 angle:** *"After a node failure, a StatefulSet pod is stuck ContainerCreating with Multi-Attach on its new node. Why, and what do you do?"* → "The RWO volume is still attached to the failed node; Kubernetes can't be sure the old pod stopped writing, so it won't attach it elsewhere (that protects data). I confirm the old node is really down (BMC/console), then fence it: delete the node object or use the out-of-service taint so the volume can detach. Force-detaching while the old node might still write risks corruption."
 
-Related: [OCP-020](../stories/OCP-020-dynamic-storage-etherpad.md).
+Related: [OCP-020](../stories/DO180/OCP-020-dynamic-storage-etherpad.md).
 
 ---
 
@@ -279,7 +279,7 @@ oc debug pod/<pod>                          # same, from a single pod's spec
 - *"It works on Docker, crashes on OpenShift. Why?"* → "Random non-root UID under restricted-v2; root-owned paths or a privileged port."
 - *"Liveness probe or app bug: how do you tell?"* → "Events show `Liveness probe failed` before each kill and the exit is SIGKILL/137 or SIGTERM/143 after the grace period. An app bug shows its own exit code and error in previous logs."
 
-Related: [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) (root-only httpd), [OCP-004](../stories/OCP-004-third-party-image-etherpad.md), [OCP-006](../stories/OCP-006-exec-without-login.md) (random UID), [RB-S56](../runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md), [RB-S57](../runbooks/RB-S57-liveness-probe-checks-dependency.md) (liveness probes).
+Related: [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) (root-only httpd), [OCP-004](../stories/DO180/OCP-004-third-party-image-etherpad.md), [OCP-006](../stories/DO180/OCP-006-exec-without-login.md) (random UID), [RB-S56](../runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md), [RB-S57](../runbooks/RB-S57-liveness-probe-checks-dependency.md) (liveness probes).
 
 Upstream Kubernetes evidence (K3s, `kubectl`): [Scenario 01 CrashLoopBackOff](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-13-production-troubleshooting/scenario-01-crashloop/README.md), [Scenario 06 probe failures](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-13-production-troubleshooting/scenario-06-liveness-readiness/README.md) in kubernetes-labs.
 
@@ -335,7 +335,7 @@ oc get endpointslices -l kubernetes.io/service-name=<svc>
 
 **L4 angle:** *"Route returns 503 'Application is not available' but pods are Running. First check?"* → "Endpoints. Running isn't Ready. If the EndpointSlice is empty, readiness is failing or the Service selector doesn't match pod labels."
 
-Related: [RCA-003](../rca/RCA-003-route-unreachable-three-faults.md), [OCP-015](../stories/OCP-015-fix-app-unreachable-via-route.md).
+Related: [RCA-003](../rca/RCA-003-route-unreachable-three-faults.md), [OCP-015](../stories/DO180/OCP-015-fix-app-unreachable-via-route.md).
 
 Upstream Kubernetes evidence (K3s, `kubectl`): [Lab 08 health checks](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-08-health-checks/README.md), [Scenario 06 probe failures](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/01-kubernetes-foundation/labs/lab-13-production-troubleshooting/scenario-06-liveness-readiness/README.md) in kubernetes-labs.
 

@@ -40,7 +40,7 @@
 5. **Rollback:** set `replicas: 1` in the manifest and `oc apply`.
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-003/app-02-deploy.yaml`](../scripts/OCP-003/app-02-deploy.yaml)
+Manifest: [`scripts/OCP-003/app-02-deploy.yaml`](../../scripts/OCP-003/app-02-deploy.yaml)
 ```bash
 sed -i 's/replicas: 1/replicas: 2/' app-02-deploy.yaml
 oc diff -f app-02-deploy.yaml

@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~15 min |
 | **Status** | Done |
-| **RCA** | [RCA-003 – route unreachable, three faults](../rca/RCA-003-route-unreachable-three-faults.md) |
+| **RCA** | [RCA-003 – route unreachable, three faults](../../rca/RCA-003-route-unreachable-three-faults.md) |
 
 ## 1. User story / requirement
 > As an **application owner**, I can't open my application in a browser using its Route URL. **Check and fix the issues** so the application is reachable over the browser via its Route URL.
@@ -20,7 +20,7 @@ Context: eight pre-built lab projects (`project-01` … `project-08`), each with
 - [x] Root cause(s) identified with evidence (not guessed)
 - [x] Application reachable via its Route URL from **curl** (`HTTP 200`, correct page title)
 - [x] Application reachable via its Route URL in a **browser**
-- [x] Changes minimal, backed up, and documented → [RCA-003](../rca/RCA-003-route-unreachable-three-faults.md)
+- [x] Changes minimal, backed up, and documented → [RCA-003](../../rca/RCA-003-route-unreachable-three-faults.md)
 
 ## 3. Background / concepts
 Request path for an OpenShift Route – every hop must line up:
@@ -56,12 +56,12 @@ project-05..08                       HTTP 200      ← working
 ```
 Claimed **`project-03`** (unassigned, most faults).
 
-**Triage** with [`scripts/RCA-003/route-triage.sh`](../scripts/RCA-003/route-triage.sh) found three faults:
+**Triage** with [`scripts/RCA-003/route-triage.sh`](../../scripts/RCA-003/route-triage.sh) found three faults:
 1. Route host misspelled (and using another project's `app4` name) → DNS doesn't resolve
 2. Route targets Service `web_app`, which doesn't exist (Service is `web-app`)
 3. Service selector `app=web_app` ≠ Pod label `app=web-app` → `ENDPOINTS <none>`
 
-**Fix** (details and full evidence in [RCA-003](../rca/RCA-003-route-unreachable-three-faults.md)):
+**Fix** (details and full evidence in [RCA-003](../../rca/RCA-003-route-unreachable-three-faults.md)):
 ```bash
 oc get svc,route -n project-03 -o yaml > project-03-before.yaml
 oc patch svc web-app -n project-03 --type=merge -p '{"spec":{"selector":{"app":"web-app"}}}'

@@ -7,7 +7,7 @@
 | **Priority** | High |
 | **Date** | 2026-11-13 |
 | **Time spent** | ~40 min |
-| **Status** | Done (persistence gap → [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)) |
+| **Status** | Done (persistence gap → [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)) |
 
 ## 1. User story / requirement
 > As an **application team**, I want a **MySQL database created from a Docker image with `oc create deployment`**, so that **my application has a database**, and **it must be in a Running state**.
@@ -20,7 +20,7 @@ Story steps: `podman search mysql` → `oc create deployment mysql-db --image=<i
 - [x] Pod **Running** with 0 restarts
 - [x] *(extra)* Proved it **works** with real SQL (version, database, user, create/insert/select)
 - [x] *(extra)* Credentials stored in a **Secret**, never printed
-- [x] *(extra)* Tested what happens to data when the Pod is replaced → **data lost** → [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)
+- [x] *(extra)* Tested what happens to data when the Pod is replaced → **data lost** → [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)
 
 ## 3. Background / concepts
 - **Databases refuse to start without credentials.** The official `mysql` image exits unless one of `MYSQL_ROOT_PASSWORD`, `MYSQL_ALLOW_EMPTY_PASSWORD` or `MYSQL_RANDOM_ROOT_PASSWORD` is set.
@@ -37,7 +37,7 @@ Story steps: `podman search mysql` → `oc create deployment mysql-db --image=<i
 6. **Rollback:** `oc delete deployment mysql-db && oc delete secret mysql-db-secret`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-011/mysql-db.sh`](../scripts/OCP-011/mysql-db.sh)
+Script: [`scripts/OCP-011/mysql-db.sh`](../../scripts/OCP-011/mysql-db.sh)
 ```bash
 podman search docker.io/mysql --filter is-official=true
 oc create deployment mysql-db --image=docker.io/library/mysql:8.0
@@ -113,19 +113,19 @@ overlay         120G   75G   45G  63% /               ← container's own writab
 $ SCC: restricted-v2
 $ readinessProbe: (empty)
 ```
-**Data test – replace the Pod:** see [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) – the table was gone after the Deployment self-healed.
+**Data test – replace the Pod:** see [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) – the table was gone after the Deployment self-healed.
 
 ## 7. Issues hit & observations
 | # | Observation | Explanation |
 |---|---|---|
 | 1 | First Pod: `Error`, *"password option is not specified"* | Expected – the image requires credentials; fixed with a Secret |
 | 2 | `oc logs --previous` → *"unable to retrieve container logs"* | The crashed container had already been removed during the restart. Capture logs promptly (or ship them to central logging) |
-| 3 | **Ready after 1 s** | No readiness probe → OpenShift marks the Pod Ready as soon as the process starts; MySQL needed ~2 s more. Proposed: [`readiness-probe-patch.yaml`](../scripts/OCP-011/readiness-probe-patch.yaml) |
+| 3 | **Ready after 1 s** | No readiness probe → OpenShift marks the Pod Ready as soon as the process starts; MySQL needed ~2 s more. Proposed: [`readiness-probe-patch.yaml`](../../scripts/OCP-011/readiness-probe-patch.yaml) |
 | 4 | Two `ready for connections` lines (`port: 0`, then `port: 3306`) | The entrypoint runs a temporary, network-less server to set the root password from the Secret, then starts the real one |
 | 5 | `root@localhost … empty password` warning | Part of that temporary init; the Secret's password is applied before the real server starts |
 | 6 | `--user switch` warning | The image is designed to start as root and drop to `mysql`; under a random UID the switch is ignored |
 | 7 | Random UID could write `/var/lib/mysql` | Directories are `drwxrwxrwt` – my "permission denied" prediction was wrong |
-| 8 | **Data on the container's overlay layer** | No volume mounted → data is deleted with the Pod → [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
+| 8 | **Data on the container's overlay layer** | No volume mounted → data is deleted with the Pod → [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
 
 ## 8. Production considerations
 - **Persistent storage is mandatory** for a database: a PVC (RWO) mounted at the data directory – or a managed/operator-run database.

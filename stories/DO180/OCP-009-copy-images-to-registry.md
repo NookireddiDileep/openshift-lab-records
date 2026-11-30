@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~45 min (incl. RCA) |
 | **Status** | Done |
-| **Related** | [RCA-001 – rootless podman pull fails](../rca/RCA-001-rootless-podman-subuid.md) · [OCP-007](OCP-007-own-image-openshift-build.md) |
+| **Related** | [RCA-001 – rootless podman pull fails](../../rca/RCA-001-rootless-podman-subuid.md) · [OCP-007](OCP-007-own-image-openshift-build.md) |
 
 ## 1. User story / requirement
 > As a **platform engineer**, I want to **copy container images from external registries into my project's registry**, so that **my applications don't depend on external registries being reachable, fast or unchanged** (rate limits, outages, deleted tags).
@@ -18,7 +18,7 @@
 - [x] Copied image resolves to the **internal** registry address
 - [x] An application deployed **from the copy**
 - [x] *(extra)* Compared copy methods, including one that does *not* copy
-- [x] *(extra)* Root-caused the failed method → [RCA-001](../rca/RCA-001-rootless-podman-subuid.md)
+- [x] *(extra)* Root-caused the failed method → [RCA-001](../../rca/RCA-001-rootless-podman-subuid.md)
 
 ## 3. Background / concepts
 **"My registry"** = my project's namespace in OpenShift's internal registry, reached from outside the cluster through the `default-route` of `openshift-image-registry` and from inside at `image-registry.openshift-image-registry.svc:5000/<project>/<image>`. Pushing an image creates/updates an **ImageStream** in the project.
@@ -39,7 +39,7 @@
 6. **Rollback:** `oc delete is ubi9-httpd nginx busybox` and `oc delete all -l app=app-05`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-009/copy-images.sh`](../scripts/OCP-009/copy-images.sh)
+Script: [`scripts/OCP-009/copy-images.sh`](../../scripts/OCP-009/copy-images.sh)
 ```bash
 REG=$(oc registry info --public); NS=$(oc project -q)
 oc registry login --skip-check
@@ -73,7 +73,7 @@ info: Mirroring completed in 8.27s (12.94MB/s)
 $ oc get istag ubi9-httpd:mirrored -o jsonpath='{.image.dockerImageReference}'
 image-registry.openshift-image-registry.svc:5000/my-apps/ubi9-httpd@sha256:cab6ae73…   ← internal
 ```
-**2) podman pull/tag/push – failed** (root cause in [RCA-001](../rca/RCA-001-rootless-podman-subuid.md)):
+**2) podman pull/tag/push – failed** (root cause in [RCA-001](../../rca/RCA-001-rootless-podman-subuid.md)):
 ```
 ERRO[0000] cannot find UID/GID for user <me>: no subuid ranges found for user "<me>" in /etc/subuid
 Error: ... unpacking failed ... potentially insufficient UIDs or GIDs available in user namespace
@@ -116,7 +116,7 @@ busybox      imported   NOT copied – points to docker.io
 ## 7. Issues hit & observations
 | # | Observation | Explanation |
 |---|---|---|
-| 1 | **podman pull failed** with `lchown /etc/shadow: invalid argument` | Rootless podman without `/etc/subuid`/`/etc/subgid` ranges → single UID/GID mapping → can't unpack files owned by other IDs. Full RCA: [RCA-001](../rca/RCA-001-rootless-podman-subuid.md) |
+| 1 | **podman pull failed** with `lchown /etc/shadow: invalid argument` | Rootless podman without `/etc/subuid`/`/etc/subgid` ranges → single UID/GID mapping → can't unpack files owned by other IDs. Full RCA: [RCA-001](../../rca/RCA-001-rootless-podman-subuid.md) |
 | 2 | `oc image mirror` and `skopeo copy` succeeded on the same terminal | They copy **blobs registry-to-registry** and never unpack them – no UID mapping needed |
 | 3 | `oc import-image` "worked" but copied nothing | Default import is metadata only; the ImageStream points at `docker.io`, so pods still pull from Docker Hub (rate limits, outages). Use `--reference-policy=local` / `importMode` for local caching, or a real copy |
 | 4 | Needed `--insecure` / `--tls-verify=false` | The registry's default route uses a certificate the terminal doesn't trust. **Lab only** – in production, trust the cluster's CA instead of disabling TLS |

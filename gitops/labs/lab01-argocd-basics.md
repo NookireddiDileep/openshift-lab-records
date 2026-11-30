@@ -374,7 +374,7 @@ To see what happened in the UI, open the app → **HISTORY AND ROLLBACK**, or lo
 oc describe application sample-app-lab1 -n openshift-gitops | tail -20
 ```
 
-> Compare this with the manual drift demo in [OCP-003](../../stories/OCP-003-scale-deployment.md). There, nothing corrected the drift until someone re-applied the YAML. Here, Argo CD corrects it on its own.
+> Compare this with the manual drift demo in [OCP-003](../../stories/DO180/OCP-003-scale-deployment.md). There, nothing corrected the drift until someone re-applied the YAML. Here, Argo CD corrects it on its own.
 
 > **Interview point:** "With self-heal on, `oc edit` in production is pointless. Argo CD reverts it. Every change has to go through Git, which gives us review, audit and easy rollback."
 

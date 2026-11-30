@@ -8,7 +8,7 @@
 | **Component** | Route · Service · Endpoints |
 | **Status** | **Resolved** – verified with curl and in a browser |
 | **Time to detect / resolve** | n/a (reported) / ~10 min triage + ~2 min fix |
-| **Story** | [OCP-015](../stories/OCP-015-fix-app-unreachable-via-route.md) |
+| **Story** | [OCP-015](../stories/DO180/OCP-015-fix-app-unreachable-via-route.md) |
 
 ## 1. Problem statement
 The Etherpad application in `project-03` could not be opened in a browser via its Route URL. The Pod itself was Running and healthy.
@@ -121,7 +121,7 @@ Host chosen as **`app3`** (matching the project) rather than keeping `app4`: Rou
 | **Endpoint-based alerting**: alert when a Service has 0 endpoints, and synthetic HTTP checks per Route | Detect | Proposed |
 | Reusable triage script (outside → in) | Process | Done – [`scripts/RCA-003/route-triage.sh`](../scripts/RCA-003/route-triage.sh) |
 | Add **edge TLS** to the Route | Security | Follow-up |
-| Etherpad uses DirtyDB on ephemeral storage (shown in the pad) | Data | See [OCP-004](../stories/OCP-004-third-party-image-etherpad.md) follow-ups |
+| Etherpad uses DirtyDB on ephemeral storage (shown in the pad) | Data | See [OCP-004](../stories/DO180/OCP-004-third-party-image-etherpad.md) follow-ups |
 
 ## 9. Lessons learned
 - **"Running" Pods say nothing about reachability.** Check the whole path: DNS → Route → Service → Endpoints → Pod → port.

@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~25 min |
 | **Status** | Done |
-| **Related** | [OCP-012 – dynamic PVC via StorageClass](OCP-012-mysql-from-openshift-template.md) · [RCA-002 – data loss without a volume](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
+| **Related** | [OCP-012 – dynamic PVC via StorageClass](OCP-012-mysql-from-openshift-template.md) · [RCA-002 – data loss without a volume](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
 
 ## 1. User story / requirement
 > As a **platform administrator**, I want to **create a static 1Gi PersistentVolume on an existing NFS export, a PersistentVolumeClaim, and bind it to a Pod**, so that **an application can use pre-existing shared storage**.
@@ -51,7 +51,7 @@ Pod nfs-pod  →  /data
 5. **Rollback:** delete Pod and PVC; with `Retain`, the PV goes to `Released` – delete it explicitly. Data on the NFS export is **not** deleted (clean up own files manually).
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-019/static-pv-pvc-pod.yaml`](../scripts/OCP-019/static-pv-pvc-pod.yaml)
+Manifest: [`scripts/OCP-019/static-pv-pvc-pod.yaml`](../../scripts/OCP-019/static-pv-pvc-pod.yaml)
 ```bash
 oc auth can-i create persistentvolumes         # yes (admin group in this lab)
 oc get pv | grep -i do-180 || echo "no existing PV for /do-180"

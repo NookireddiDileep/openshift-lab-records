@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~25 min |
 | **Status** | Done |
-| **Related** | [OCP-011 – MySQL from a Docker image](OCP-011-mysql-database-from-docker-image.md) · [RCA-002 – data loss without PVC](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
+| **Related** | [OCP-011 – MySQL from a Docker image](OCP-011-mysql-database-from-docker-image.md) · [RCA-002 – data loss without PVC](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
 
 ## 1. User story / requirement
 > As an **application team**, I want a **MySQL database created from an OpenShift Template**, so that **I get a correctly designed database stack (credentials, storage, service, probes) in one step** – and it must be **Running**.
@@ -33,7 +33,7 @@
 5. **Rollback:** `oc delete all,pvc,secret -l template=mysql-persistent-template` (⚠️ deleting the PVC deletes the data – reclaim policy `Delete`).
 
 ## 5. Implementation
-Script: [`scripts/OCP-012/mysql-from-template.sh`](../scripts/OCP-012/mysql-from-template.sh)
+Script: [`scripts/OCP-012/mysql-from-template.sh`](../../scripts/OCP-012/mysql-from-template.sh)
 ```bash
 oc get templates -n openshift | grep -Ei "mysql|mariadb|postgres"
 oc process --parameters mysql-persistent -n openshift
@@ -132,7 +132,7 @@ id      note
 | | OCP-011 `oc create deployment` (Docker Hub) | OCP-012 `mysql-persistent` template |
 |---|---|---|
 | Credentials | added manually (Secret) | **generated** into a Secret |
-| Data | container overlay → **lost** on Pod delete ([RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)) | **PVC** → **survived** Pod delete |
+| Data | container overlay → **lost** on Pod delete ([RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)) | **PVC** → **survived** Pod delete |
 | Readiness / liveness | none | `mysqladmin ping` both |
 | Strategy | RollingUpdate | **Recreate** |
 | Service | none | created |

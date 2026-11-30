@@ -692,7 +692,7 @@ The control plane can't get the Pod's status, usually because its node is unreac
 
 # 📦 Deployment and ReplicaSet Workflow
 
-You almost never create Pods directly. A bare Pod that dies stays dead ([OCP-001](../stories/OCP-001-bare-pod-no-self-heal.md)). Instead you create a **Deployment**, and it keeps the right number of Pods running ([OCP-002](../stories/OCP-002-deployment-self-heal.md)).
+You almost never create Pods directly. A bare Pod that dies stays dead ([OCP-001](../stories/DO180/OCP-001-bare-pod-no-self-heal.md)). Instead you create a **Deployment**, and it keeps the right number of Pods running ([OCP-002](../stories/DO180/OCP-002-deployment-self-heal.md)).
 
 ```text
 Deployment            "run 3 replicas of image app:v1, update them one by one"
@@ -757,7 +757,7 @@ Repeat forever
 
 The ReplicaSet doesn't care *why* a Pod disappeared (crash, node failure, someone deleted it); it just replaces it. That's self-healing.
 
-**OpenShift difference — DeploymentConfig:** older OpenShift apps use `DeploymentConfig` (apps.openshift.io), which uses ReplicationControllers and a "deployer" Pod. It's deprecated since 4.14. New work should use Deployments, with image triggers added through an annotation (see Builds). Release strategies such as blue-green and canary are done with Routes ([OCP-017](../stories/OCP-017-blue-green-deployment.md), [OCP-018](../stories/OCP-018-traffic-split-canary.md)).
+**OpenShift difference — DeploymentConfig:** older OpenShift apps use `DeploymentConfig` (apps.openshift.io), which uses ReplicationControllers and a "deployer" Pod. It's deprecated since 4.14. New work should use Deployments, with image triggers added through an annotation (see Builds). Release strategies such as blue-green and canary are done with Routes ([OCP-017](../stories/DO180/OCP-017-blue-green-deployment.md), [OCP-018](../stories/DO180/OCP-018-traffic-split-canary.md)).
 
 ---
 
@@ -766,8 +766,8 @@ The ReplicaSet doesn't care *why* a Pod disappeared (crash, node failure, someon
 | Workload | Use when | Behaviour |
 |---|---|---|
 | **Deployment** | Stateless apps (web, APIs) | Interchangeable Pods, rolling updates |
-| **StatefulSet** | Databases, clustered apps | Stable names (`db-0`, `db-1`), one PVC per Pod, ordered start/stop ([OCP-022](../stories/OCP-022-statefulset-3-replicas.md)) |
-| **DaemonSet** | One Pod per node (agents, log collectors) | New node → new Pod automatically ([OCP-014](../stories/OCP-014-daemonset-deployment.md)) |
+| **StatefulSet** | Databases, clustered apps | Stable names (`db-0`, `db-1`), one PVC per Pod, ordered start/stop ([OCP-022](../stories/DO180/OCP-022-statefulset-3-replicas.md)) |
+| **DaemonSet** | One Pod per node (agents, log collectors) | New node → new Pod automatically ([OCP-014](../stories/DO180/OCP-014-daemonset-deployment.md)) |
 | **Job** | Run to completion (migration, batch) | Retries until success or `backoffLimit` |
 | **CronJob** | Scheduled jobs (backups, reports) | Creates a Job on a cron schedule |
 
@@ -908,7 +908,7 @@ oc autoscale deploy/app --min=2 --max=5 --cpu-percent=60
 oc get hpa -w
 ```
 
-HPA needs CPU requests set — the percentage is calculated against them. Proven under load in [OCP-023](../stories/OCP-023-hpa-cpu-autoscaling.md).
+HPA needs CPU requests set — the percentage is calculated against them. Proven under load in [OCP-023](../stories/DO180/OCP-023-hpa-cpu-autoscaling.md).
 
 ---
 
@@ -1093,7 +1093,7 @@ oc describe istag app:latest
 oc set triggers deploy/app --from-image=app:latest -c app
 ```
 
-Hands-on: [OCP-007](../stories/OCP-007-own-image-openshift-build.md) (build), [OCP-008](../stories/OCP-008-imagestream-trigger-and-route.md) (rebuild → automatic redeploy).
+Hands-on: [OCP-007](../stories/DO180/OCP-007-own-image-openshift-build.md) (build), [OCP-008](../stories/DO180/OCP-008-imagestream-trigger-and-route.md) (rebuild → automatic redeploy).
 
 Newer options for CI-style builds: **OpenShift Pipelines** (Tekton) and **Builds for Red Hat OpenShift** (Shipwright), both installed through OLM.
 
@@ -1117,7 +1117,7 @@ Every project's `builder` and `default` service accounts automatically get pull/
 oc policy add-role-to-user system:image-puller system:serviceaccount:team-b:default -n team-a
 ```
 
-Hands-on: [OCP-009](../stories/OCP-009-copy-images-to-registry.md), [OCP-010](../stories/OCP-010-podman-build-push-internal-registry.md).
+Hands-on: [OCP-009](../stories/DO180/OCP-009-copy-images-to-registry.md), [OCP-010](../stories/DO180/OCP-010-podman-build-push-internal-registry.md).
 
 ## Cluster-wide image settings
 
@@ -1171,7 +1171,7 @@ oc process --parameters mysql-persistent -n openshift
 oc new-app --template=mysql-persistent -p MYSQL_USER=app -p MYSQL_DATABASE=appdb
 ```
 
-Hands-on: [OCP-012](../stories/OCP-012-mysql-from-openshift-template.md).
+Hands-on: [OCP-012](../stories/DO180/OCP-012-mysql-from-openshift-template.md).
 
 Operators are the third option, for software that needs ongoing day-2 care (backups, upgrades, failover), not just installation.
 
@@ -1391,9 +1391,9 @@ oc get ingresscontroller -n openshift-ingress-operator
 oc get pods -n openshift-ingress -o wide
 ```
 
-Kubernetes `Ingress` objects work too; the route-controller-manager turns each into a Route ([OCP-016](../stories/OCP-016-ingress-default-controller.md)).
+Kubernetes `Ingress` objects work too; the route-controller-manager turns each into a Route ([OCP-016](../stories/DO180/OCP-016-ingress-default-controller.md)).
 
-**Classic failure chain** when a Route "doesn't work": wrong host → Route points to the wrong Service → Service selector doesn't match Pod labels → wrong target port → Pods not Ready. Check them in that order ([RCA-003](../rca/RCA-003-route-unreachable-three-faults.md), [OCP-015](../stories/OCP-015-fix-app-unreachable-via-route.md)).
+**Classic failure chain** when a Route "doesn't work": wrong host → Route points to the wrong Service → Service selector doesn't match Pod labels → wrong target port → Pods not Ready. Check them in that order ([RCA-003](../rca/RCA-003-route-unreachable-three-faults.md), [OCP-015](../stories/DO180/OCP-015-fix-app-unreachable-via-route.md)).
 
 ---
 
@@ -1588,7 +1588,7 @@ Things to know:
 
 **OpenShift extras:** the **service CA** can inject the cluster's CA bundle into any ConfigMap annotated `service.beta.openshift.io/inject-cabundle: "true"`, and the cluster proxy can inject trusted CAs with the label `config.openshift.io/inject-trusted-cabundle: "true"`.
 
-Hands-on: [OCP-021](../stories/OCP-021-message-survives-restarts.md).
+Hands-on: [OCP-021](../stories/DO180/OCP-021-message-survives-restarts.md).
 
 ---
 
@@ -1638,7 +1638,7 @@ oc set env deploy/db --from=secret/db-cred --prefix=MYSQL_
 - The **service CA** creates TLS Secrets for Services automatically (see Certificates and the Service CA).
 - For real secret management, add-ons such as the External Secrets Operator or a Vault integration pull secrets from an external vault.
 
-Hands-on: [OCP-011](../stories/OCP-011-mysql-database-from-docker-image.md).
+Hands-on: [OCP-011](../stories/DO180/OCP-011-mysql-database-from-docker-image.md).
 
 ---
 
@@ -1722,11 +1722,11 @@ Pod deleted → new Pod on node-3 → volume detached from node-2, attached to n
 ## OpenShift storage specifics
 
 - The **cluster-storage-operator** installs the right CSI driver for the platform (AWS, Azure, GCP, vSphere, OpenStack…) and a default StorageClass automatically.
-- On bare metal there is no default: add **OpenShift Data Foundation** (Ceph: block, file and object), **LVM Storage** (local disks, common on SNO), or a vendor CSI driver. NFS static PVs are fine for labs ([OCP-019](../stories/OCP-019-static-pv-pvc-nfs.md)).
+- On bare metal there is no default: add **OpenShift Data Foundation** (Ceph: block, file and object), **LVM Storage** (local disks, common on SNO), or a vendor CSI driver. NFS static PVs are fine for labs ([OCP-019](../stories/DO180/OCP-019-static-pv-pvc-nfs.md)).
 - Under `restricted-v2`, the container runs as a random UID but gets the project's **fsGroup**, so the volume is made group-writable. Images that insist on a specific owner for their data directory fail here.
 - Snapshots and clones: `VolumeSnapshot` / `VolumeSnapshotClass` through the CSI snapshot controller.
 
-Hands-on: [OCP-020](../stories/OCP-020-dynamic-storage-etherpad.md), [OCP-022](../stories/OCP-022-statefulset-3-replicas.md).
+Hands-on: [OCP-020](../stories/DO180/OCP-020-dynamic-storage-etherpad.md), [OCP-022](../stories/DO180/OCP-022-statefulset-3-replicas.md).
 
 ---
 
@@ -1998,7 +1998,7 @@ Good practice:
 
 **Pod Security Admission (PSA)**, the upstream mechanism, also runs. OpenShift's label syncer sets `pod-security.kubernetes.io/*` labels on each namespace to match the SCCs its service accounts can use, so the two agree. Warnings like `would violate PodSecurity "restricted:latest"` come from PSA.
 
-Hands-on: [OCP-004](../stories/OCP-004-third-party-image-etherpad.md), [OCP-006](../stories/OCP-006-exec-without-login.md), [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md).
+Hands-on: [OCP-004](../stories/DO180/OCP-004-third-party-image-etherpad.md), [OCP-006](../stories/DO180/OCP-006-exec-without-login.md), [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md).
 
 ---
 

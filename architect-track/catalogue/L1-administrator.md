@@ -117,7 +117,7 @@ Each lab: **Ticket** (how a user would report it) → **Build** → **Break it**
 - **Break it:** SCC granted to the wrong service account; deployment not using the service account.
 - **RCA focus:** how SCC admission picks an SCC.
 - **Architect deliverable:** policy for privileged workloads (exceptions process, audit), and safer alternatives to `anyuid`.
-- **Builds on:** [OCP-004](../../stories/OCP-004-third-party-image-etherpad.md) · [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md)
+- **Builds on:** [OCP-004](../../stories/DO180/OCP-004-third-party-image-etherpad.md) · [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md)
 - **Interview question:** "Why not just give the default service account `anyuid`?"
 
 ### AL-113 · Least-privilege automation: service account, API access, CronJob ⚪
@@ -136,7 +136,7 @@ Each lab: **Ticket** (how a user would report it) → **Build** → **Break it**
 - **Break it:** RWX request on a RWO-only class; no default StorageClass; `WaitForFirstConsumer` confusion.
 - **RCA focus:** PVC events, provisioner logs, binding modes.
 - **Architect deliverable:** storage class catalogue for tenants (what each class is for).
-- **Builds on:** [OCP-019](../../stories/OCP-019-static-pv-pvc-nfs.md) · [OCP-020](../../stories/OCP-020-dynamic-storage-etherpad.md) · [OCP-022](../../stories/OCP-022-statefulset-3-replicas.md) · [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)
+- **Builds on:** [OCP-019](../../stories/DO180/OCP-019-static-pv-pvc-nfs.md) · [OCP-020](../../stories/DO180/OCP-020-dynamic-storage-etherpad.md) · [OCP-022](../../stories/DO180/OCP-022-statefulset-3-replicas.md) · [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md)
 - **Interview question:** "PVC is Pending. What are the three most likely causes?"
 
 ### AL-115 · Scheduling for HA: anti-affinity, taints, HPA, probes, rollouts ⚪
@@ -146,7 +146,7 @@ Each lab: **Ticket** (how a user would report it) → **Build** → **Break it**
 - **Break it:** required anti-affinity with more replicas than nodes (pods Pending); readiness probe on the wrong port (no traffic); liveness probe that kills a slow-starting app.
 - **RCA focus:** scheduler events; probe failure events.
 - **Architect deliverable:** HA standards for tier-1 apps (replicas, spread, PDB, probes).
-- **Builds on:** [OCP-023](../../stories/OCP-023-hpa-cpu-autoscaling.md) · [RB-S56](../../runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) · [RB-S57](../../runbooks/RB-S57-liveness-probe-checks-dependency.md)
+- **Builds on:** [OCP-023](../../stories/DO180/OCP-023-hpa-cpu-autoscaling.md) · [RB-S56](../../runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) · [RB-S57](../../runbooks/RB-S57-liveness-probe-checks-dependency.md)
 - **Interview question:** "Liveness vs readiness vs startup probe. When does getting this wrong take production down?"
 
 ### AL-116 · OOMKilled and memory pressure ⚪
@@ -184,5 +184,5 @@ Each lab: **Ticket** (how a user would report it) → **Build** → **Break it**
 - **Break it:** a moved tag that changes what runs after a restart; image stream pointing to an old import.
 - **RCA focus:** why tags are not versions.
 - **Architect deliverable:** image policy: digests in production, trusted registries, mirroring (links to AL-202, AL-224).
-- **Builds on:** [OCP-009](../../stories/OCP-009-copy-images-to-registry.md) · [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md)
+- **Builds on:** [OCP-009](../../stories/DO180/OCP-009-copy-images-to-registry.md) · [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md)
 - **Interview question:** "Why pin production to digests and not tags?"

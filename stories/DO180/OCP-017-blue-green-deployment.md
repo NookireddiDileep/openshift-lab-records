@@ -47,7 +47,7 @@ Both versions use the same UBI httpd image; each serves its own page from a **Co
 6. **Rollback / cleanup:** repoint the Route to blue; later `oc delete all,cm,route -l app=bg`.
 
 ## 5. Implementation
-Manifests: [`scripts/OCP-017/bluegreen.yaml`](../scripts/OCP-017/bluegreen.yaml) · safe switch script: [`scripts/OCP-017/switch.sh`](../scripts/OCP-017/switch.sh)
+Manifests: [`scripts/OCP-017/bluegreen.yaml`](../../scripts/OCP-017/bluegreen.yaml) · safe switch script: [`scripts/OCP-017/switch.sh`](../../scripts/OCP-017/switch.sh)
 ```bash
 oc apply -f bluegreen.yaml
 oc expose service/bg-blue  --name=bg               # public route → blue
@@ -106,7 +106,7 @@ All four Pods ran throughout (2 blue + 2 green, spread across both nodes).
 | 4 | 2× resources while both versions run | Accepted cost of Blue-Green; scale the old colour to 0 once the new one is confirmed (keep it for fast rollback until then) |
 | 5 | Pasted heredoc display garbled again | Terminal echo only; all objects were created correctly (dry-run and apply output confirm) |
 
-**Fix for #2/#3, built into [`switch.sh`](../scripts/OCP-017/switch.sh):** check the target has ready endpoints, **retry the smoke test until the test route answers** (covers the reload delay), then switch, then verify over ~10 s.
+**Fix for #2/#3, built into [`switch.sh`](../../scripts/OCP-017/switch.sh):** check the target has ready endpoints, **retry the smoke test until the test route answers** (covers the reload delay), then switch, then verify over ~10 s.
 
 ## 8. Production considerations
 - **Stateful dependencies**: both colours usually share one database – schema changes must be backward-compatible (expand/contract), or rollback breaks.

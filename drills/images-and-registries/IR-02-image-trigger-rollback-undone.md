@@ -175,4 +175,4 @@ from = …@sha256:a138…  scheduled=          ← pinned, no longer follows 'la
 3. *How does an ImageStream help deployments?* – It records digests from any registry, can re-import on a schedule, and triggers rollouts when the recorded digest changes.
 4. *How do you freeze production during an incident?* – Pin the ImageStream tag to a digest (no scheduled import) or set the trigger to manual.
 
-Related: [OCP-008 – rebuild → automatic redeploy](../../stories/OCP-008-imagestream-trigger-and-route.md) (internal registry version of the trigger) · [ND-04 – failing readiness probe rollout](../networking/ND-04-failing-readiness-probe-rollout.md).
+Related: [OCP-008 – rebuild → automatic redeploy](../../stories/DO180/OCP-008-imagestream-trigger-and-route.md) (internal registry version of the trigger) · [ND-04 – failing readiness probe rollout](../networking/ND-04-failing-readiness-probe-rollout.md).

@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~30 min |
 | **Status** | Done |
-| **RCA** | [RCA-004 – wrong image tag + CrashLoopBackOff (root-only httpd)](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
+| **RCA** | [RCA-004 – wrong image tag + CrashLoopBackOff (root-only httpd)](../../rca/RCA-004-image-tag-and-root-only-httpd.md) |
 
 ## 1. User story / requirement
 > As an **application owner**, I want an app created from a given image to print **"Hello &lt;Company&gt;"** – and keep printing it **after the Pod is deleted or restarted multiple times**.
@@ -20,7 +20,7 @@ Given image: `docker.io/<user>/my-demo-app:V2.0.0`.
 - [x] Application prints the required message
 - [x] Message still correct after **3 Pod deletions and a rollout restart**
 - [x] Reachable via a Route
-- [x] *(extra)* Faults on the way root-caused → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md)
+- [x] *(extra)* Faults on the way root-caused → [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md)
 
 ## 3. Background / concepts
 **Containers are immutable at runtime.** Every new Pod starts from the image; anything written inside a running container (outside a volume) is lost on restart. Durable changes must come from the **Pod spec**, which the Deployment re-applies to every Pod:
@@ -42,7 +42,7 @@ Given image: `docker.io/<user>/my-demo-app:V2.0.0`.
 7. **Rollback:** `oc set volume deployment/app-07 --remove --name=html`; `oc delete cm app-07-html`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-021/app-07.sh`](../scripts/OCP-021/app-07.sh)
+Script: [`scripts/OCP-021/app-07.sh`](../../scripts/OCP-021/app-07.sh)
 ```bash
 skopeo list-tags docker://docker.io/<user>/my-demo-app        # → v1.0.0, v2.0.0  (no "V2.0.0")
 oc create deployment app-07 --image=docker.io/<user>/my-demo-app:v2.0.0
@@ -95,8 +95,8 @@ route.route.openshift.io/app-07 exposed
 ## 7. Issues hit & observations
 | # | Observation | Explanation |
 |---|---|---|
-| 1 | `manifest unknown` for tag `V2.0.0` | **Tags are case-sensitive** – the registry has `v2.0.0`. Found with `skopeo list-tags` → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
-| 2 | `CrashLoopBackOff`: `(13)Permission denied: AH00058: Error retrieving pid file run/httpd.pid` | Root-only CentOS httpd image under the random-UID `restricted-v2` SCC → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
+| 1 | `manifest unknown` for tag `V2.0.0` | **Tags are case-sensitive** – the registry has `v2.0.0`. Found with `skopeo list-tags` → [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md) |
+| 2 | `CrashLoopBackOff`: `(13)Permission denied: AH00058: Error retrieving pid file run/httpd.pid` | Root-only CentOS httpd image under the random-UID `restricted-v2` SCC → [RCA-004](../../rca/RCA-004-image-tag-and-root-only-httpd.md) |
 | 3 | `oc exec` failed: `container not found` | The container kept dying – used **`oc debug deployment/…`** (copy of the Pod with a shell instead of the entrypoint) to inspect it |
 | 4 | Debug Pod ran as **uid 0** even before the fix | `oc debug` creates the Pod as **my user**, whose admin group may use `anyuid` – same effect as in [OCP-001](OCP-001-bare-pod-no-self-heal.md). The Deployment's Pods use the service account, which couldn't |
 | 5 | v1.0.0 and v2.0.0 have identical metadata | Differences (if any) are in the content, not the config – inspect before assuming |

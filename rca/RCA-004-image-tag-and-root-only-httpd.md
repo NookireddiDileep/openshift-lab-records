@@ -7,7 +7,7 @@
 | **Severity** | Sev3 (new deployment blocked; nothing in production affected) |
 | **Component** | Image reference · SCC / service accounts · httpd |
 | **Status** | Resolved |
-| **Story** | [OCP-021](../stories/OCP-021-message-survives-restarts.md) |
+| **Story** | [OCP-021](../stories/DO180/OCP-021-message-survives-restarts.md) |
 
 ## 1. Problem statement
 Deploying `docker.io/<user>/my-demo-app:V2.0.0` failed twice: first the image couldn't be found; after correcting the tag, the Pod went into `CrashLoopBackOff`.

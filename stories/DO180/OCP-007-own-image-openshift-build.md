@@ -48,7 +48,7 @@ BuildConfig app-04  (Docker strategy, binary input)
 6. **Rollback:** `oc delete all -l app=app-04` and `oc delete is/app-04 bc/app-04`.
 
 ## 5. Implementation
-Files: [`Dockerfile`](../scripts/OCP-007/Dockerfile) · [`index.html`](../scripts/OCP-007/index.html) · [`build-and-deploy.sh`](../scripts/OCP-007/build-and-deploy.sh)
+Files: [`Dockerfile`](../../scripts/OCP-007/Dockerfile) · [`index.html`](../../scripts/OCP-007/index.html) · [`build-and-deploy.sh`](../../scripts/OCP-007/build-and-deploy.sh)
 ```dockerfile
 FROM registry.access.redhat.com/ubi9/httpd-24
 LABEL maintainer="Nookireddi Dileep" description="app-04: custom static site on UBI9 httpd" version="1.0"

@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~35 min |
 | **Status** | Done |
-| **Related** | [OCP-004 – Etherpad DirtyDB inside the container](OCP-004-third-party-image-etherpad.md) · [OCP-019 – static PV](OCP-019-static-pv-pvc-nfs.md) · [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
+| **Related** | [OCP-004 – Etherpad DirtyDB inside the container](OCP-004-third-party-image-etherpad.md) · [OCP-019 – static PV](OCP-019-static-pv-pvc-nfs.md) · [RCA-002](../../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
 
 ## 1. User story / requirement
 > As an **application team**, I want **1Gi of dynamically provisioned storage allocated to my application**, so that **its data survives restarts without an administrator creating volumes by hand**.
@@ -49,7 +49,7 @@ oc set volume --type=pvc --claim-size=1Gi  ──► PVC app-03-data (no class n
 6. **Rollback:** `oc set volume deployment/app-03 --remove --name=etherpad-data`; delete PVC (⚠️ reclaim `Delete` removes the data).
 
 ## 5. Implementation
-Script: [`scripts/OCP-020/add-dynamic-storage.sh`](../scripts/OCP-020/add-dynamic-storage.sh)
+Script: [`scripts/OCP-020/add-dynamic-storage.sh`](../../scripts/OCP-020/add-dynamic-storage.sh)
 ```bash
 oc patch deployment app-03 --type=merge -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}'
 oc set volume deployment/app-03 --add --name=etherpad-data \

@@ -42,7 +42,7 @@ Browser ─► *.apps.<cluster-domain> ─► router-default (HAProxy) ┘ ─�
 5. **Rollback:** `oc delete ingress app-04-ingress` (its generated Route is garbage-collected with it).
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-016/app-04-ingress.yaml`](../scripts/OCP-016/app-04-ingress.yaml)
+Manifest: [`scripts/OCP-016/app-04-ingress.yaml`](../../scripts/OCP-016/app-04-ingress.yaml)
 ```bash
 oc get ingressclass
 oc get ingresses.config/cluster -o jsonpath='{.spec.domain}'

@@ -8,7 +8,7 @@
 | **Date** | 2026-11-13 |
 | **Time spent** | ~40 min |
 | **Status** | Done |
-| **Related** | [RCA-001 – rootless podman without subuid](../rca/RCA-001-rootless-podman-subuid.md) · [OCP-007](OCP-007-own-image-openshift-build.md) · [OCP-009](OCP-009-copy-images-to-registry.md) |
+| **Related** | [RCA-001 – rootless podman without subuid](../../rca/RCA-001-rootless-podman-subuid.md) · [OCP-007](OCP-007-own-image-openshift-build.md) · [OCP-009](OCP-009-copy-images-to-registry.md) |
 
 ## 1. User story / requirement
 > As a **developer**, I want to **build a new image myself, push it to the OpenShift internal registry, make it available in my namespace, and create an application from it**, so that **I can ship my own images to OpenShift without an external registry**.
@@ -48,7 +48,7 @@ Steps required by the story:
 5. **Rollback:** `oc delete all -l app=app-06`, `oc delete deployment test-app`, `oc delete is test-app`.
 
 ## 5. Implementation
-Files: [`Dockerfile`](../scripts/OCP-010/Dockerfile) · [`index.html`](../scripts/OCP-010/index.html) · [`build-push-deploy.sh`](../scripts/OCP-010/build-push-deploy.sh)
+Files: [`Dockerfile`](../../scripts/OCP-010/Dockerfile) · [`index.html`](../../scripts/OCP-010/index.html) · [`build-push-deploy.sh`](../../scripts/OCP-010/build-push-deploy.sh)
 ```dockerfile
 FROM docker.io/library/busybox:1.36
 LABEL maintainer="Nookireddi Dileep" description="test-app: tiny static site on busybox httpd" version="1.0"
@@ -133,7 +133,7 @@ drwxrwxr-x    1 root     root     24 Nov 13 10:37 /www      ← my layer: root-o
 ## 7. Issues hit & observations
 | # | Observation | Explanation |
 |---|---|---|
-| 1 | `podman build` failed on `lchown /home` (65534) | Same root cause as [RCA-001](../rca/RCA-001-rootless-podman-subuid.md) – it affects **builds**, not only pulls. My assumption that busybox was all root-owned was wrong |
+| 1 | `podman build` failed on `lchown /home` (65534) | Same root cause as [RCA-001](../../rca/RCA-001-rootless-podman-subuid.md) – it affects **builds**, not only pulls. My assumption that busybox was all root-owned was wrong |
 | 2 | `--storage-opt ignore_chown_errors=true` made the build work | Rootless storage option: ownership it can't map is dropped and files become owned by the single mapped user. A **workaround** – unsafe for images whose apps depend on file ownership |
 | 3 | `/home` still `nobody:nobody` in the **running** container | Most likely the unchanged busybox base layer was pushed as its **original blob** (reused) rather than re-packed from local storage, so the registry kept upstream ownership; only my new layer came from local storage. Not proven – worth confirming with `skopeo inspect` of the layer digests |
 | 4 | Local image ID `fe3051e…` ≠ registry digest `5f009bd8…` | Image ID = hash of the image **config**; registry digest = hash of the **manifest**. Both are expected |

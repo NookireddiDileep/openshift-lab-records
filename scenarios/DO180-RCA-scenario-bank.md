@@ -42,10 +42,10 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S14 | "Works on Docker / plain K8s, CrashLoopBackOff on OpenShift." | `Permission denied` / `bind: port 80` in `logs --previous` | Image assumes root or a fixed UID; restricted-v2 assigns a random UID | 🟢 | Done → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
 | S15 | "The app crashes writing its cache: Permission denied on /var/app." | CrashLoopBackOff; log shows the write failing | Directory not group-writable for GID 0 → fix the image (`chgrp -R 0 && chmod -R g=u`) or mount a volume | 🟢 | |
 | S16 | "The pod restarts every few seconds and the logs are empty." | CrashLoopBackOff, exit code 0/1/127 | Wrong `command`/`args`; process exits right away (nothing long-running) | 🟢 | |
-| S17 | "The database pod keeps crashing right after deploy." | Logs: `You must specify one of MYSQL_...` | Required env vars or Secret missing | 🟢 | Seen in [OCP-011](../stories/OCP-011-mysql-database-from-docker-image.md) |
+| S17 | "The database pod keeps crashing right after deploy." | Logs: `You must specify one of MYSQL_...` | Required env vars or Secret missing | 🟢 | Seen in [OCP-011](../stories/DO180/OCP-011-mysql-database-from-docker-image.md) |
 | S18 | "The app dies under load with no error in the logs." | `OOMKilled`, exit code 137 in Last State | Memory limit lower than the app's working set (JVM heap vs limit) | 🟢 | 📋 Runbook → [RB-S18](../runbooks/RB-S18-oomkilled-memory-limit-too-low.md) |
 | S19 | "The container crashes too fast to `oc rsh` into it." | CrashLoopBackOff | Debug technique: `oc debug deploy/x` starts a copy with a shell | 🟢 | |
-| S20 | "Someone deleted the pod and the app never came back." | Pod gone, nothing recreated | A bare Pod with no controller → use a Deployment | 🟢 | Seen in [OCP-001](../stories/OCP-001-bare-pod-no-self-heal.md) |
+| S20 | "Someone deleted the pod and the app never came back." | Pod gone, nothing recreated | A bare Pod with no controller → use a Deployment | 🟢 | Seen in [OCP-001](../stories/DO180/OCP-001-bare-pod-no-self-heal.md) |
 | S21 | "The pod shows 1/2 Ready and `oc logs` shows nothing wrong." | Multi-container pod | Logs were read from the wrong container → `oc logs -c <sidecar>` | 🟢 | |
 | S22 | "The pod has been stuck Terminating for an hour." | `Terminating` | Finalizer, node unreachable, a process ignoring SIGTERM | 🟡 | |
 | S23 | "`exec format error` on start." | CrashLoopBackOff, that single log line | Image built for arm64 running on amd64 nodes | 🟡 | |
@@ -61,17 +61,17 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S28 | "Route gives 502/503, endpoints exist." | Endpoints listed; curl to the pod port fails | Service `targetPort` ≠ container port | 🟢 | 📋 Runbook → [RB-S28](../runbooks/RB-S28-route-503-service-targetport-mismatch.md) |
 | S29 | "`curl localhost` inside the pod works, but not through the Service." | Connection refused on the pod IP | App bound to `127.0.0.1` instead of `0.0.0.0` | 🟢 | |
 | S30 | "Every 3rd–4th request fails." | Intermittent errors | One replica broken and no readiness probe, so it stays in the endpoints | 🟢 | |
-| S31 | "New route returns 503 for a few seconds after creation." | Brief 503, then 200 | Router reload interval (expected) | 🟢 | Seen in [OCP-017](../stories/OCP-017-blue-green-deployment.md) |
+| S31 | "New route returns 503 for a few seconds after creation." | Brief 503, then 200 | Router reload interval (expected) | 🟢 | Seen in [OCP-017](../stories/DO180/OCP-017-blue-green-deployment.md) |
 | S32 | "Service name doesn't resolve from another project." | `could not resolve host` | Short name only works in the same namespace → `<svc>.<ns>.svc.cluster.local`; or a NetworkPolicy | 🟢 | |
 | S33 | "App works over HTTPS but plain HTTP fails / doesn't redirect." | HTTP 503 or no redirect | Edge route with `insecureEdgeTerminationPolicy` unset → `Redirect` | 🟢 | |
 | S34 | "Passthrough route fails, edge route works." | TLS handshake error | App doesn't serve TLS itself, or the route points at the HTTP port | 🟢 | |
 | S35 | "Re-encrypt route gives 503." | Router can't verify the backend | `destinationCACertificate` missing / service-serving cert not used | 🟢 | |
-| S36 | "Deployment shows 0/3, but no pods exist at all." | `FailedCreate` events on the ReplicaSet | Invalid pod spec (e.g. image `" "`), quota exceeded, SCC rejected | 🟢 | Seen during [OCP-008](../stories/OCP-008-imagestream-trigger-and-route.md) |
+| S36 | "Deployment shows 0/3, but no pods exist at all." | `FailedCreate` events on the ReplicaSet | Invalid pod spec (e.g. image `" "`), quota exceeded, SCC rejected | 🟢 | Seen during [OCP-008](../stories/DO180/OCP-008-imagestream-trigger-and-route.md) |
 | S37 | "Users of app A sometimes see app B's page." | Mixed responses | Two Services with overlapping selectors (`app=web`) | 🟢 | |
 | S38 | "The nightly CronJob didn't run." | No new Job | Schedule in UTC, `suspend: true`, `concurrencyPolicy: Forbid` with a stuck Job | 🟢 | |
 | S39 | "A Job keeps retrying and never completes." | Many failed pods | App exits non-zero; `backoffLimit`; `restartPolicy` | 🟢 | |
 | S40 | "After a security change, the frontend can't reach the backend." | Timeouts between pods | NetworkPolicy deny-all without an allow rule | 🟢 | |
-| S41 | "An Ingress was created but no Route appeared." | `oc get route` empty | Wrong `ingressClassName`, host outside the apps domain | 🟢 | Related: [OCP-016](../stories/OCP-016-ingress-default-controller.md) |
+| S41 | "An Ingress was created but no Route appeared." | `oc get route` empty | Wrong `ingressClassName`, host outside the apps domain | 🟢 | Related: [OCP-016](../stories/DO180/OCP-016-ingress-default-controller.md) |
 
 ## Ch 5 · Configuration and storage
 
@@ -86,7 +86,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S48 | "PVC Pending, but nothing is wrong?" | `WaitForFirstConsumer` | Expected: it binds when a pod is scheduled | 🟡 | |
 | S49 | "After scaling to 2, the new pod is stuck in ContainerCreating." | `Multi-Attach error` | RWO block volume + replicas on different nodes → Recreate / StatefulSet | 🟡 | |
 | S50 | "All DB data was lost after a pod restart." | Empty DB | Data on the container layer / emptyDir, no PVC | 🟢 | Done → [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
-| S51 | "Permission denied writing to the NFS volume." | Write fails; files owned by `nobody` | root_squash / GID squash on the export, export permissions | 🟡 | Seen in [OCP-019](../stories/OCP-019-static-pv-pvc-nfs.md) |
+| S51 | "Permission denied writing to the NFS volume." | Write fails; files owned by `nobody` | root_squash / GID squash on the export, export permissions | 🟡 | Seen in [OCP-019](../stories/DO180/OCP-019-static-pv-pvc-nfs.md) |
 | S52 | "The static PV won't bind to my PVC." | PVC Pending, PV Available | Mismatch in size / accessMode / `storageClassName` / claimRef | 🟡 | |
 | S53 | "The app crashes with 'No space left on device'." | Write errors | PVC full → expand the PVC (if `allowVolumeExpansion`) or clean up | 🟡 | |
 | S54 | "We deleted the StatefulSet and the storage bill didn't drop." | PVCs still Bound | StatefulSet PVCs are retained by design | 🟢 | |
@@ -102,7 +102,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S59 | "The new pod has been Pending for 20 minutes." | `Insufficient cpu/memory` | Requests larger than free capacity on any node | 🟢 | |
 | S60 | "Pod Pending: `didn't match node selector`." | `0/N nodes are available` | nodeSelector/affinity with no matching node; taints without tolerations | 🟢 | |
 | S61 | "HPA isn't scaling: TARGETS shows `<unknown>`." | `<unknown>/60%` | No CPU requests on the containers / metrics not available yet | 🟢 | |
-| S62 | "Load dropped an hour ago, but there are still 5 replicas." | HPA not scaling down | 5-minute scale-down stabilization (expected) | 🟢 | Seen in [OCP-023](../stories/OCP-023-hpa-cpu-autoscaling.md) |
+| S62 | "Load dropped an hour ago, but there are still 5 replicas." | HPA not scaling down | 5-minute scale-down stabilization (expected) | 🟢 | Seen in [OCP-023](../stories/DO180/OCP-023-hpa-cpu-autoscaling.md) |
 | S63 | "The app is slow but CPU usage looks low." | High latency | CPU throttling at the limit | 🟢 | |
 | S64 | "The deployment can't create pods: `exceeded quota`." | `FailedCreate` forbidden | ResourceQuota full, or pods missing requests while the quota requires them | 🟡 | |
 | S65 | "Pods got resource limits we never set." | Unexpected limits / rejected pods | LimitRange defaults/max in the project | 🟡 | |
@@ -117,11 +117,11 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S69 | "We rolled back, but the bug is still there." | `rollout undo` succeeded | The cause was a ConfigMap/Secret change, which undo doesn't revert | 🟢 | |
 | S70 | "We pushed a new image to the same tag; pods still run the old code." | Old digest in the pod | Mutable tag + `IfNotPresent`, no image trigger → use digests / ImageStream triggers | 🟢 | |
 | S71 | "Replicas behave differently: some have the fix, some don't." | Different digests per pod | `:latest` pulled at different times on different nodes | 🟢 | |
-| S72 | "The ImageStream updated but the Deployment didn't redeploy." | No new ReplicaSet | Trigger missing, or wrong container name in `oc set triggers` | 🟢 | Related: [OCP-008](../stories/OCP-008-imagestream-trigger-and-route.md) |
+| S72 | "The ImageStream updated but the Deployment didn't redeploy." | No new ReplicaSet | Trigger missing, or wrong container name in `oc set triggers` | 🟢 | Related: [OCP-008](../stories/DO180/OCP-008-imagestream-trigger-and-route.md) |
 | S73 | "Users saw errors during a 'zero-downtime' update." | 5xx during the rollout | No readiness probe; `maxUnavailable` too high | 🟢 | |
 | S74 | "Our changes were applied, but nothing redeployed." | No new pods | Deployment is paused (`oc rollout resume`) | 🟢 | |
 | S75 | "Rolling update deadlocked on the DB deployment." | New pod ContainerCreating (Multi-Attach) | RWO volume + RollingUpdate → use the Recreate strategy | 🟡 | |
-| S76 | "Rollout history is useless; no change reasons are recorded." | `CHANGE-CAUSE <none>` | No `kubernetes.io/change-cause` annotation | 🟢 | Seen in [OCP-008](../stories/OCP-008-imagestream-trigger-and-route.md) |
+| S76 | "Rollout history is useless; no change reasons are recorded." | `CHANGE-CAUSE <none>` | No `kubernetes.io/change-cause` annotation | 🟢 | Seen in [OCP-008](../stories/DO180/OCP-008-imagestream-trigger-and-route.md) |
 | S77 | "`oc import-image` fails / the ImageStream tag shows an error." | `ImportError` in `oc describe is` | Registry auth, wrong reference, insecure registry | 🟡 | |
 
 ---

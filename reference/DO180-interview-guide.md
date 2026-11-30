@@ -30,7 +30,7 @@ Related: [quick reference (every term in one line)](openshift-quick-reference.md
 
 **Q1. What problem do Kubernetes and OpenShift solve?**
 You declare the **desired state** ("3 copies of this image, reachable on 8080"); controllers keep comparing it with reality and fix the difference – restart, reschedule, scale – without a human. Kubernetes is that engine; OpenShift is an enterprise distribution on top: web console, builds and an internal registry, Routes, SCC security, monitoring, operator-managed upgrades, all supported together.
-*Lab evidence:* deleting a Deployment's pod → a new one was Running within ~20 s; deleting a bare pod → `NotFound`, nothing re-created it. ([OCP-001](../stories/OCP-001-bare-pod-no-self-heal.md), [OCP-002](../stories/OCP-002-deployment-self-heal.md))
+*Lab evidence:* deleting a Deployment's pod → a new one was Running within ~20 s; deleting a bare pod → `NotFound`, nothing re-created it. ([OCP-001](../stories/DO180/OCP-001-bare-pod-no-self-heal.md), [OCP-002](../stories/DO180/OCP-002-deployment-self-heal.md))
 
 **Q2. Name the main cluster components and what each does, one line each.**
 API server (the only front door), etcd (the cluster's database), scheduler (picks a node), controller manager (reconcile loops), kubelet (node agent, runs pods), CRI-O (container runtime), router (HAProxy for Routes), operators (run platform pieces automatically).
@@ -62,7 +62,7 @@ No SSH by default: `oc debug node/<name>` starts a debug pod with the host files
 
 **Q9. Is a container a small VM?**
 No – it's a Linux process with its own **namespaces** (pid, net, mnt…), **cgroup** limits and its own files from the image. It uses the **node's kernel**.
-*Lab evidence:* `uname -r` inside the container = the node's kernel; the container's PID 1 was just `sleep`, visible with `ps` on the node; container userland RHEL 9.9 on a RHEL 9.6 node. ([OCP-005](../stories/OCP-005-container-os-vs-node-kernel.md))
+*Lab evidence:* `uname -r` inside the container = the node's kernel; the container's PID 1 was just `sleep`, visible with `ps` on the node; container userland RHEL 9.9 on a RHEL 9.6 node. ([OCP-005](../stories/DO180/OCP-005-container-os-vs-node-kernel.md))
 
 **Q10. What do containers in the same pod share?**
 Network (one IP, `localhost` works between them), UTS and IPC namespaces; each has its own filesystem, PID namespace and cgroup. They can also share volumes.
@@ -109,7 +109,7 @@ The Deployment owns the strategy and history; each version of its pod template g
 *Lab evidence:* `oc set env` on a Deployment created a new ReplicaSet; the old one scaled to 0.
 
 **Q20. Deployment vs Job vs CronJob vs DaemonSet vs StatefulSet?**
-Deployment = long-running, interchangeable pods; Job = run to completion once; CronJob = Jobs on a schedule; DaemonSet = one pod per node; StatefulSet = stable names, own storage per replica, ordered start (databases). ([OCP-014](../stories/OCP-014-daemonset-deployment.md), [OCP-022](../stories/OCP-022-statefulset-3-replicas.md))
+Deployment = long-running, interchangeable pods; Job = run to completion once; CronJob = Jobs on a schedule; DaemonSet = one pod per node; StatefulSet = stable names, own storage per replica, ordered start (databases). ([OCP-014](../stories/DO180/OCP-014-daemonset-deployment.md), [OCP-022](../stories/DO180/OCP-022-statefulset-3-replicas.md))
 
 **Q21. How does a Service find its pods?**
 By **label selector**. Matching pods that are **ready** are listed in the EndpointSlice; the Service's ClusterIP stays stable while pod IPs change.
@@ -119,7 +119,7 @@ By **label selector**. Matching pods that are **ready** are listed in the Endpoi
 Every Service gets a DNS name `<svc>.<ns>.svc.cluster.local`; `/etc/resolv.conf` has the search list, so `<svc>` works in the same namespace and `<svc>.<ns>` from another. `ndots:5` makes short names try the search suffixes first.
 
 **Q23. Route vs Ingress?**
-Both expose a Service through the router. Ingress is the portable Kubernetes object – OpenShift converts it into a Route. Routes add OpenShift features: edge/passthrough/re-encrypt TLS, router annotations (cookies, timeouts), traffic splitting. ([OCP-016](../stories/OCP-016-ingress-default-controller.md), [OCP-018](../stories/OCP-018-traffic-split-canary.md))
+Both expose a Service through the router. Ingress is the portable Kubernetes object – OpenShift converts it into a Route. Routes add OpenShift features: edge/passthrough/re-encrypt TLS, router annotations (cookies, timeouts), traffic splitting. ([OCP-016](../stories/DO180/OCP-016-ingress-default-controller.md), [OCP-018](../stories/DO180/OCP-018-traffic-split-canary.md))
 
 **Q24. Why shouldn't apps connect to pod IPs?**
 Pod IPs change on every restart or reschedule. A Service gives a stable name/IP and only routes to **ready** pods.
@@ -200,7 +200,7 @@ The HPA measures utilisation **as a percentage of the request** – no request, 
 
 **Q43. How fast does the HPA scale up and down?**
 Up fast but capped per step (it doubled every 15 s in my lab: 2 → 4 → 8 → 16 → 17); down only after a **5-minute stabilisation window** to avoid flapping. Formula: `desired = ceil(current × currentUtil / target)`.
-*Lab evidence:* CPU maxed at 400 % = limit 100m ÷ request 25m. ([OCP-023](../stories/OCP-023-hpa-cpu-autoscaling.md))
+*Lab evidence:* CPU maxed at 400 % = limit 100m ÷ request 25m. ([OCP-023](../stories/DO180/OCP-023-hpa-cpu-autoscaling.md))
 
 **Q44. ⭐ The HPA added 15 pods but the app is still slow. Why?**
 Extra pods only help if the **load spreads** across them through the Service. Work stuck inside one pod (a long job, a hot shard, a leak) stays there; the HPA just lowers the average.

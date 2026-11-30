@@ -8,7 +8,7 @@
 | **Component** | podman (rootless) · user namespaces · `/etc/subuid`, `/etc/subgid` |
 | **Status** | Mitigated (workaround) – permanent fix needs host admin |
 | **Time to detect / resolve** | immediate / ~15 min to root cause and work around |
-| **Related story** | [OCP-009 – copy images to my registry](../stories/OCP-009-copy-images-to-registry.md) |
+| **Related story** | [OCP-009 – copy images to my registry](../stories/DO180/OCP-009-copy-images-to-registry.md) |
 
 ## 1. Problem statement
 Copying `docker.io/library/nginx:alpine` into the internal registry with `podman pull` → `tag` → `push` failed at the **pull** step: podman could not unpack an image layer (`lchown /etc/shadow: invalid argument`), so the tag and push steps also failed.
