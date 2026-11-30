@@ -50,7 +50,7 @@ oc exec deploy/app-03 -- ls -l /etc/passwd
 ```
 
 ## 6. Validation / evidence
-**`/etc/passwd` from app-03, without logging in** (full file: [`scripts/OCP-006/app-03-passwd.txt`](../../scripts/OCP-006/app-03-passwd.txt)):
+**`/etc/passwd` from app-03, without logging in** (full file: [`scripts/DO180/OCP-006/app-03-passwd.txt`](../../scripts/DO180/OCP-006/app-03-passwd.txt)):
 ```
 root:x:0:0:root:/root:/bin/bash
 daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin

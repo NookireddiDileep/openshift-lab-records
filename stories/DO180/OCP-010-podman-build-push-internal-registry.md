@@ -48,7 +48,7 @@ Steps required by the story:
 5. **Rollback:** `oc delete all -l app=app-06`, `oc delete deployment test-app`, `oc delete is test-app`.
 
 ## 5. Implementation
-Files: [`Dockerfile`](../../scripts/OCP-010/Dockerfile) · [`index.html`](../../scripts/OCP-010/index.html) · [`build-push-deploy.sh`](../../scripts/OCP-010/build-push-deploy.sh)
+Files: [`Dockerfile`](../../scripts/DO180/OCP-010/Dockerfile) · [`index.html`](../../scripts/DO180/OCP-010/index.html) · [`build-push-deploy.sh`](../../scripts/DO180/OCP-010/build-push-deploy.sh)
 ```dockerfile
 FROM docker.io/library/busybox:1.36
 LABEL maintainer="Nookireddi Dileep" description="test-app: tiny static site on busybox httpd" version="1.0"

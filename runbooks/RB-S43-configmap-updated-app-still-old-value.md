@@ -20,11 +20,11 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; every object is named `rca-s43-*`. Helpers are in [`scripts/RB-S43/`](../scripts/RB-S43/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; every object is named `rca-s43-*`. Helpers are in [`scripts/runbooks/RB-S43/`](../scripts/runbooks/RB-S43/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 ```bash
 oc new-project rca-s43-lab        # or reuse my own lab project
-./scripts/RB-S43/break.sh         # healthy app + ConfigMap change blue -> green
+./scripts/runbooks/RB-S43/break.sh         # healthy app + ConfigMap change blue -> green
 ```
 
 By hand, if I'd rather type it:
@@ -96,7 +96,7 @@ Make the pods restart so they read the current values:
 ```bash
 oc rollout restart deployment/rca-s43-web
 oc rollout status deployment/rca-s43-web
-# or: ./scripts/RB-S43/fix.sh
+# or: ./scripts/runbooks/RB-S43/fix.sh
 ```
 
 `rollout restart` stamps a `restartedAt` annotation into the pod template, which creates a new ReplicaSet and does a normal rolling update, so a Deployment with several replicas and a working readiness probe restarts without downtime. Deleting pods by hand also works but skips the rolling-update safeguards.
@@ -110,7 +110,7 @@ oc exec deployment/rca-s43-web -- printenv APP_MODE          # green
 oc exec deployment/rca-s43-web -- cat /config/app.properties # mode=green
 oc get pods -l app=rca-s43-web                               # new pod, recent AGE
 oc rollout history deployment/rca-s43-web                    # a new revision exists
-./scripts/RB-S43/verify.sh                                   # runs the above
+./scripts/runbooks/RB-S43/verify.sh                                   # runs the above
 ```
 
 Typical output (illustrative):

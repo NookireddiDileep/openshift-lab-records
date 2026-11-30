@@ -29,11 +29,11 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; objects are named `rca-s28-*`. Helpers are in [`scripts/RB-S28/`](../scripts/RB-S28/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; objects are named `rca-s28-*`. Helpers are in [`scripts/runbooks/RB-S28/`](../scripts/runbooks/RB-S28/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 ```bash
 oc new-project rca-s28-lab        # or reuse my own lab project
-./scripts/RB-S28/break.sh         # 2-replica httpd app + Service with the wrong targetPort + Route
+./scripts/runbooks/RB-S28/break.sh         # 2-replica httpd app + Service with the wrong targetPort + Route
 ```
 
 By hand, the mistake is one number in the Service. The container (UBI httpd image) listens on **8080**:
@@ -158,7 +158,7 @@ Contributing causes:
 Point `targetPort` at the real container port, ideally by **name** so it cannot drift again.
 
 ```bash
-./scripts/RB-S28/fix.sh
+./scripts/runbooks/RB-S28/fix.sh
 # by hand, the same thing (backup first):
 oc get svc rca-s28-web -o yaml > rca-s28-service-backup.yaml
 oc patch svc rca-s28-web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":8080}]'
@@ -183,7 +183,7 @@ No pod restart is needed: Endpoints are recalculated within seconds, and the rou
 ## 7. Verify
 
 ```bash
-./scripts/RB-S28/verify.sh                       # checks targetPort, endpoints and the Route status code
+./scripts/runbooks/RB-S28/verify.sh                       # checks targetPort, endpoints and the Route status code
 oc get endpoints rca-s28-web                     # now ...:8080
 curl -s -o /dev/null -w '%{http_code}\n' http://$(oc get route rca-s28-web -o jsonpath='{.spec.host}')/    # 200
 ```

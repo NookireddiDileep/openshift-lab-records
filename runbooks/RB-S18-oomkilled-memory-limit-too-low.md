@@ -33,11 +33,11 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; objects are named `rca-s18-*`. Helpers are in [`scripts/RB-S18/`](../scripts/RB-S18/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; objects are named `rca-s18-*`. Helpers are in [`scripts/runbooks/RB-S18/`](../scripts/runbooks/RB-S18/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 ```bash
 oc new-project rca-s18-lab        # or reuse my own lab project
-./scripts/RB-S18/break.sh         # deploys a small "report generator" that needs ~200 MiB, with a 128 MiB limit
+./scripts/runbooks/RB-S18/break.sh         # deploys a small "report generator" that needs ~200 MiB, with a 128 MiB limit
 ```
 
 There is no real application. A UBI Python container stands in for it: it allocates memory in 10 MiB steps (one step per second, like a batch loading data), then holds it. The mistake is only in the Deployment's resources:
@@ -133,7 +133,7 @@ Contributing causes:
 Size the memory from **measured peak usage plus headroom**, and set a request that matches typical use.
 
 ```bash
-./scripts/RB-S18/fix.sh
+./scripts/runbooks/RB-S18/fix.sh
 # by hand, the same thing:
 oc set resources deployment/rca-s18-report \
   --requests=cpu=50m,memory=256Mi --limits=cpu=500m,memory=384Mi
@@ -152,7 +152,7 @@ If the data suggested a leak (hypothesis D): raise the limit only as a **tempora
 ## 7. Verify
 
 ```bash
-./scripts/RB-S18/verify.sh                         # checks limits, restart count, last state
+./scripts/runbooks/RB-S18/verify.sh                         # checks limits, restart count, last state
 oc get pods -l app=rca-s18-report -w               # 1/1 Running, RESTARTS stops growing (watch 3-5 min)
 oc adm top pod -l app=rca-s18-report --containers  # usage ~200Mi, well under the 384Mi limit
 oc get pod -l app=rca-s18-report -o jsonpath='{.items[0].status.qosClass}{"\n"}'   # Burstable

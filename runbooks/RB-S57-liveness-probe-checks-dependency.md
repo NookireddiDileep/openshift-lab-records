@@ -20,13 +20,13 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; objects are named `rca-s57-*`. Helpers are in [`scripts/RB-S57/`](../scripts/RB-S57/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; objects are named `rca-s57-*`. Helpers are in [`scripts/runbooks/RB-S57/`](../scripts/runbooks/RB-S57/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 There is no real database here. An httpd pod behind a Service named `rca-s57-db` stands in for it: from the frontend's point of view, "the database is down" just means that Service has no ready endpoints.
 
 ```bash
 oc new-project rca-s57-lab        # or reuse my own lab project
-./scripts/RB-S57/break.sh         # db stand-in + 2-replica frontend, then scales the db to 0
+./scripts/runbooks/RB-S57/break.sh         # db stand-in + 2-replica frontend, then scales the db to 0
 ```
 
 By hand, the mistake is in the frontend's Deployment:
@@ -115,7 +115,7 @@ Contributing causes:
 Make **liveness shallow**: it should test only the container's own process, for example `httpGet` on its own port (or `tcpSocket`). A dependency being down must not cause a restart.
 
 ```bash
-./scripts/RB-S57/fix.sh
+./scripts/runbooks/RB-S57/fix.sh
 # by hand, the same thing:
 oc set probe deployment/rca-s57-front --liveness --get-url=http://:8080/ \
   --initial-delay-seconds=10 --period-seconds=10 --timeout-seconds=3 --failure-threshold=3
@@ -143,7 +143,7 @@ Quick (cruder) alternatives:
 With the database **still scaled to 0**, the frontend must now survive:
 
 ```bash
-./scripts/RB-S57/verify.sh                 # checks restart counts, probes and events
+./scripts/runbooks/RB-S57/verify.sh                 # checks restart counts, probes and events
 oc get pods -l app=rca-s57-front -w        # 1/1 Running, RESTARTS stops growing (watch for 2-3 min)
 oc get endpoints rca-s57-db                # still <none>: the outage is still in place
 ```

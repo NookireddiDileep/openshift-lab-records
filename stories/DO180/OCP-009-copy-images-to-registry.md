@@ -39,7 +39,7 @@
 6. **Rollback:** `oc delete is ubi9-httpd nginx busybox` and `oc delete all -l app=app-05`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-009/copy-images.sh`](../../scripts/OCP-009/copy-images.sh)
+Script: [`scripts/DO180/OCP-009/copy-images.sh`](../../scripts/DO180/OCP-009/copy-images.sh)
 ```bash
 REG=$(oc registry info --public); NS=$(oc project -q)
 oc registry login --skip-check

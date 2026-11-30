@@ -51,7 +51,7 @@ Pod nfs-pod  →  /data
 5. **Rollback:** delete Pod and PVC; with `Retain`, the PV goes to `Released` – delete it explicitly. Data on the NFS export is **not** deleted (clean up own files manually).
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-019/static-pv-pvc-pod.yaml`](../../scripts/OCP-019/static-pv-pvc-pod.yaml)
+Manifest: [`scripts/DO180/OCP-019/static-pv-pvc-pod.yaml`](../../scripts/DO180/OCP-019/static-pv-pvc-pod.yaml)
 ```bash
 oc auth can-i create persistentvolumes         # yes (admin group in this lab)
 oc get pv | grep -i do-180 || echo "no existing PV for /do-180"
@@ -81,7 +81,7 @@ $ oc exec nfs-pod -- df -h /data
 $ oc exec nfs-pod -- id
 uid=1001250000(1001250000) gid=0(root) groups=0(root),1001250000
 
-$ ... echo "written by ... at ..." > /data/nooki-test.txt && cat /data/nooki-test.txt
+$ ... echo "written by ... at ..." > /data/lab-test.txt && cat /data/lab-test.txt
 written by  at Fri Nov 13 12:03:52 UTC 2026                ← empty name: no `hostname` binary in ubi-minimal
 ```
 **Shared contents and ID squashing:**
@@ -90,8 +90,8 @@ $ ls -l /data | head
 -rw-r--r--. 1 <other-uid> nobody  0  <other trainee's test file>
 -rw-r--r--. 1       1001 nobody   0  file01 … file08         ← other users' files on the same export
 
-$ ls -ln /data/nooki-test.txt
--rw-r--r--. 1 1001250000 65534 44  /data/nooki-test.txt     ← my UID kept, GID 0 squashed to 65534 (nobody)
+$ ls -ln /data/lab-test.txt
+-rw-r--r--. 1 1001250000 65534 44  /data/lab-test.txt     ← my UID kept, GID 0 squashed to 65534 (nobody)
 ```
 **Persistence across Pod replacement:**
 ```
@@ -100,7 +100,7 @@ persistentvolume/pv-do180-my-apps configured                ← see §7 #6
 persistentvolumeclaim/pvc-do180 unchanged
 pod/nfs-pod created
 pod/nfs-pod condition met
-$ oc exec nfs-pod -- cat /data/nooki-test.txt
+$ oc exec nfs-pod -- cat /data/lab-test.txt
 written by  at Fri Nov 13 12:03:52 UTC 2026                 ← same data
 PV phase: Bound
 ```

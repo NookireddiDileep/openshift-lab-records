@@ -14,8 +14,8 @@ oc get pvc app-03-data
 # persistence test through the application's own API and export (key read inside the Pod, never printed)
 R=$(oc get route "$APP" -o jsonpath='{.spec.host}')
 KEY=$(oc exec deploy/"$APP" -- cat /opt/etherpad-lite/APIKEY.txt)
-curl -s "http://$R/api/1/setText" --data-urlencode "apikey=$KEY" --data-urlencode "padID=nooki-pad" \
+curl -s "http://$R/api/1/setText" --data-urlencode "apikey=$KEY" --data-urlencode "padID=lab-pad" \
      --data-urlencode "text=persistence test $(date -u +%H:%M)"; echo
-curl -s "http://$R/p/nooki-pad/export/txt"
+curl -s "http://$R/p/lab-pad/export/txt"
 oc delete pod -l app="$APP" && oc rollout status deployment/"$APP" --timeout=180s && sleep 6
-curl -s "http://$R/p/nooki-pad/export/txt"
+curl -s "http://$R/p/lab-pad/export/txt"

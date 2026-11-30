@@ -37,7 +37,7 @@
 5. **Rollback:** `oc delete sts web svc web`; PVCs remain → `oc delete pvc -l app=web-sts` (⚠️ reclaim `Delete` removes data).
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-022/web-sts.yaml`](../../scripts/OCP-022/web-sts.yaml)
+Manifest: [`scripts/DO180/OCP-022/web-sts.yaml`](../../scripts/DO180/OCP-022/web-sts.yaml)
 ```bash
 oc get sc                                  # nfs-storage (default)
 oc apply -f web-sts.yaml --dry-run=server && oc apply -f web-sts.yaml

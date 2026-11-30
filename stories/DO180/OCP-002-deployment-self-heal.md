@@ -41,7 +41,7 @@ Deployment app-02         → desired state (replicas, Pod template, update stra
 7. **Rollback:** `oc delete deployment app-02` (removes ReplicaSet and Pods).
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-002/app-02-deploy.yaml`](../../scripts/OCP-002/app-02-deploy.yaml)
+Manifest: [`scripts/DO180/OCP-002/app-02-deploy.yaml`](../../scripts/DO180/OCP-002/app-02-deploy.yaml)
 ```bash
 oc project -q                                  # my-apps
 oc apply -f app-02-deploy.yaml --dry-run=server

@@ -20,15 +20,15 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; every object is named `rca-s44-*`. Helpers are in [`scripts/RB-S44/`](../scripts/RB-S44/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; every object is named `rca-s44-*`. Helpers are in [`scripts/runbooks/RB-S44/`](../scripts/runbooks/RB-S44/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 There is no real database here. A small client pod compares `DB_PASSWORD` with the password the "database" expects and logs an `Access denied` line when they differ. That keeps the lab cheap and the failure identical to a real login failure.
 
 ```bash
 oc new-project rca-s44-lab          # or reuse my own lab project
-./scripts/RB-S44/break.sh newline   # fault 1: hidden trailing newline
+./scripts/runbooks/RB-S44/break.sh newline   # fault 1: hidden trailing newline
 # later, repeat with the second fault:
-# ./scripts/RB-S44/fix.sh && ./scripts/RB-S44/break.sh double
+# ./scripts/runbooks/RB-S44/fix.sh && ./scripts/runbooks/RB-S44/break.sh double
 ```
 
 By hand, the two classic mistakes look like this:
@@ -105,7 +105,7 @@ oc patch secret rca-s44-db --type=merge \
   -p '{"stringData":{"DB_PASSWORD":"S3cr3t-pass"}}'
 oc rollout restart deployment/rca-s44-client
 oc rollout status deployment/rca-s44-client
-# or: ./scripts/RB-S44/fix.sh
+# or: ./scripts/runbooks/RB-S44/fix.sh
 ```
 
 Other safe ways to write the value, and one trap:
@@ -124,7 +124,7 @@ oc create secret generic rca-s44-db --from-file=DB_PASSWORD=./pw.txt   # file co
 oc get secret rca-s44-db -o jsonpath='{.data.DB_PASSWORD}' | base64 -d | wc -c    # 11
 oc exec deployment/rca-s44-client -- sh -c 'printf %s "$DB_PASSWORD" | wc -c'    # 11
 oc logs deployment/rca-s44-client --tail=3                                        # login OK
-./scripts/RB-S44/verify.sh                                                        # runs the above
+./scripts/runbooks/RB-S44/verify.sh                                                        # runs the above
 ```
 
 Typical output (illustrative):

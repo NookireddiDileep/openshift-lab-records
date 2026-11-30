@@ -20,11 +20,11 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; every object is named `rca-s42-*`. Helpers are in [`scripts/RB-S42/`](../scripts/RB-S42/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; every object is named `rca-s42-*`. Helpers are in [`scripts/runbooks/RB-S42/`](../scripts/runbooks/RB-S42/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 ```bash
 oc new-project rca-s42-lab            # or reuse my own lab project
-./scripts/RB-S42/break.sh a           # builds a healthy app, backs it up, injects fault A
+./scripts/runbooks/RB-S42/break.sh a           # builds a healthy app, backs it up, injects fault A
 ```
 
 What the script does, by hand, if I'd rather type it:
@@ -42,9 +42,9 @@ Three variants of the same symptom (run one at a time; `fix.sh` resets all three
 
 | Variant | Fault injected | Command |
 |---|---|---|
-| A | ConfigMap **name** typo (`rca-s42-confg`) | `./scripts/RB-S42/break.sh a` |
-| B | ConfigMap **key** typo (`APP_MODEE`) | `./scripts/RB-S42/break.sh b` |
-| C | Secret **name** typo (`rca-s42-dbb`) | `./scripts/RB-S42/break.sh c` |
+| A | ConfigMap **name** typo (`rca-s42-confg`) | `./scripts/runbooks/RB-S42/break.sh a` |
+| B | ConfigMap **key** typo (`APP_MODEE`) | `./scripts/runbooks/RB-S42/break.sh b` |
+| C | Secret **name** typo (`rca-s42-dbb`) | `./scripts/runbooks/RB-S42/break.sh c` |
 
 ## 3. What you'll see
 
@@ -125,7 +125,7 @@ oc patch configmap rca-s42-config -p '{"data":{"APP_MODE":"lab"}}'     # if only
 ```bash
 oc edit deployment rca-s42-web            # fix the name/key in env[].valueFrom
 # or put everything back:
-./scripts/RB-S42/fix.sh
+./scripts/runbooks/RB-S42/fix.sh
 # or, if the previous revision was good and I just want service restored:
 oc rollout undo deployment/rca-s42-web
 ```
@@ -139,7 +139,7 @@ oc get pods -l app=rca-s42-web                       # 1/1 Running, only one pod
 oc rollout status deployment/rca-s42-web             # "successfully rolled out"
 oc exec deployment/rca-s42-web -- printenv APP_MODE  # lab
 oc get events --field-selector type=Warning          # nothing new for the pod
-./scripts/RB-S42/verify.sh                           # runs all of the above
+./scripts/runbooks/RB-S42/verify.sh                           # runs all of the above
 ```
 
 Typical output (illustrative):

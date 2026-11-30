@@ -37,7 +37,7 @@ Story steps: `podman search mysql` → `oc create deployment mysql-db --image=<i
 6. **Rollback:** `oc delete deployment mysql-db && oc delete secret mysql-db-secret`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-011/mysql-db.sh`](../../scripts/OCP-011/mysql-db.sh)
+Script: [`scripts/DO180/OCP-011/mysql-db.sh`](../../scripts/DO180/OCP-011/mysql-db.sh)
 ```bash
 podman search docker.io/mysql --filter is-official=true
 oc create deployment mysql-db --image=docker.io/library/mysql:8.0
@@ -120,7 +120,7 @@ $ readinessProbe: (empty)
 |---|---|---|
 | 1 | First Pod: `Error`, *"password option is not specified"* | Expected – the image requires credentials; fixed with a Secret |
 | 2 | `oc logs --previous` → *"unable to retrieve container logs"* | The crashed container had already been removed during the restart. Capture logs promptly (or ship them to central logging) |
-| 3 | **Ready after 1 s** | No readiness probe → OpenShift marks the Pod Ready as soon as the process starts; MySQL needed ~2 s more. Proposed: [`readiness-probe-patch.yaml`](../../scripts/OCP-011/readiness-probe-patch.yaml) |
+| 3 | **Ready after 1 s** | No readiness probe → OpenShift marks the Pod Ready as soon as the process starts; MySQL needed ~2 s more. Proposed: [`readiness-probe-patch.yaml`](../../scripts/DO180/OCP-011/readiness-probe-patch.yaml) |
 | 4 | Two `ready for connections` lines (`port: 0`, then `port: 3306`) | The entrypoint runs a temporary, network-less server to set the root password from the Secret, then starts the real one |
 | 5 | `root@localhost … empty password` warning | Part of that temporary init; the Secret's password is applied before the real server starts |
 | 6 | `--user switch` warning | The image is designed to start as root and drop to `mysql`; under a random UID the switch is ignored |

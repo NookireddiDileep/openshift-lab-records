@@ -119,7 +119,7 @@ Host chosen as **`app3`** (matching the project) rather than keeping `app4`: Rou
 | Prefer **generated hostnames** (omit `spec.host` → `<route>-<ns>.apps.<domain>`) unless a custom host is required | Prevent | Proposed |
 | Validate before deploy: Route `to.name` exists, Service selector matches Pod template labels, host is within the apps domain (CI check / policy) | Prevent | Proposed |
 | **Endpoint-based alerting**: alert when a Service has 0 endpoints, and synthetic HTTP checks per Route | Detect | Proposed |
-| Reusable triage script (outside → in) | Process | Done – [`scripts/RCA-003/route-triage.sh`](../scripts/RCA-003/route-triage.sh) |
+| Reusable triage script (outside → in) | Process | Done – [`scripts/rca/RCA-003/route-triage.sh`](../scripts/rca/RCA-003/route-triage.sh) |
 | Add **edge TLS** to the Route | Security | Follow-up |
 | Etherpad uses DirtyDB on ephemeral storage (shown in the pad) | Data | See [OCP-004](../stories/DO180/OCP-004-third-party-image-etherpad.md) follow-ups |
 

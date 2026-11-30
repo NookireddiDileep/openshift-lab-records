@@ -42,7 +42,7 @@ Given image: `docker.io/<user>/my-demo-app:V2.0.0`.
 7. **Rollback:** `oc set volume deployment/app-07 --remove --name=html`; `oc delete cm app-07-html`.
 
 ## 5. Implementation
-Script: [`scripts/OCP-021/app-07.sh`](../../scripts/OCP-021/app-07.sh)
+Script: [`scripts/DO180/OCP-021/app-07.sh`](../../scripts/DO180/OCP-021/app-07.sh)
 ```bash
 skopeo list-tags docker://docker.io/<user>/my-demo-app        # → v1.0.0, v2.0.0  (no "V2.0.0")
 oc create deployment app-07 --image=docker.io/<user>/my-demo-app:v2.0.0

@@ -39,7 +39,7 @@ CPU% = Pod CPU usage ÷ Pod CPU REQUEST  (averaged over the Pods)
 6. **Rollback:** `oc delete hpa hpa-app` (replicas stay where they are) → `oc scale deploy/hpa-app --replicas=N`.
 
 ## 5. Implementation
-Declarative version: [`scripts/OCP-023/hpa-app.yaml`](../../scripts/OCP-023/hpa-app.yaml) · load test: [`scripts/OCP-023/load-and-watch.sh`](../../scripts/OCP-023/load-and-watch.sh)
+Declarative version: [`scripts/DO180/OCP-023/hpa-app.yaml`](../../scripts/DO180/OCP-023/hpa-app.yaml) · load test: [`scripts/DO180/OCP-023/load-and-watch.sh`](../../scripts/DO180/OCP-023/load-and-watch.sh)
 ```bash
 oc adm top pods | head -3
 oc create deployment hpa-app --image=registry.access.redhat.com/ubi9/httpd-24 --replicas=2

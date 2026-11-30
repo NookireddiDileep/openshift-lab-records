@@ -56,7 +56,7 @@ project-05..08                       HTTP 200      ← working
 ```
 Claimed **`project-03`** (unassigned, most faults).
 
-**Triage** with [`scripts/RCA-003/route-triage.sh`](../../scripts/RCA-003/route-triage.sh) found three faults:
+**Triage** with [`scripts/rca/RCA-003/route-triage.sh`](../../scripts/rca/RCA-003/route-triage.sh) found three faults:
 1. Route host misspelled (and using another project's `app4` name) → DNS doesn't resolve
 2. Route targets Service `web_app`, which doesn't exist (Service is `web-app`)
 3. Service selector `app=web_app` ≠ Pod label `app=web-app` → `ENDPOINTS <none>`

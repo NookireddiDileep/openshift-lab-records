@@ -146,7 +146,7 @@ rca/         Incident write-ups: problem → impact → timeline → root cause 
 runbooks/    Ready-to-run break-fix plans (daily); each graduates to an RCA once run
 reference/   Command banks and cheat sheets
 scenarios/   Problem-statement banks per course (RCA backlog)
-scripts/     Reusable scripts/manifests created during the labs
+scripts/     Reusable scripts/manifests, mirroring the docs: DO180/ (stories), runbooks/, rca/ – index in scripts/README.md
 templates/   Blank templates used for every record
 gitops/      GitOps labs: Argo CD manifests and step-by-step guides
 core-engineering/  First-principles articles: problem → mechanism → limits → proof (living)

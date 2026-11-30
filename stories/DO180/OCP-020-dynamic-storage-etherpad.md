@@ -49,7 +49,7 @@ oc set volume --type=pvc --claim-size=1Gi  ──► PVC app-03-data (no class n
 6. **Rollback:** `oc set volume deployment/app-03 --remove --name=etherpad-data`; delete PVC (⚠️ reclaim `Delete` removes the data).
 
 ## 5. Implementation
-Script: [`scripts/OCP-020/add-dynamic-storage.sh`](../../scripts/OCP-020/add-dynamic-storage.sh)
+Script: [`scripts/DO180/OCP-020/add-dynamic-storage.sh`](../../scripts/DO180/OCP-020/add-dynamic-storage.sh)
 ```bash
 oc patch deployment app-03 --type=merge -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}'
 oc set volume deployment/app-03 --add --name=etherpad-data \
@@ -84,22 +84,22 @@ drwxrwxrwx. 2 root       root  22  .                  ← provisioner creates th
 ```
 **Persistence – first attempts and what they taught me** (see §7):
 ```
-curl /p/nooki-pad            → HTTP 200, but grep "pad:nooki-pad" = 0     ← curl doesn't create a pad
+curl /p/lab-pad            → HTTP 200, but grep "pad:lab-pad" = 0     ← curl doesn't create a pad
 browser opened pad           → dirty.db 174 → 2322 bytes; still 2322 after Pod restart; pad key count = 2
 typed text grep / export     → text never saved (typing didn't reach the server)
 ```
 **Persistence – conclusive test via Etherpad's API and export:**
 ```
 $ curl -s "http://<route>/api/1/setText" --data-urlencode "apikey=$KEY" \
-       --data-urlencode "padID=nooki-pad" --data-urlencode "text=persistence test by nooki 12:13"
+       --data-urlencode "padID=lab-pad" --data-urlencode "text=persistence test by lab-user 12:13"
 {"code":0,"message":"ok","data":null}
 
 --- before restart:
-persistence test by nooki 12:13
+persistence test by lab-user 12:13
 pod "app-03-…" deleted
 deployment "app-03" successfully rolled out
 --- after restart:
-persistence test by nooki 12:13                  ← data survived the Pod replacement
+persistence test by lab-user 12:13                  ← data survived the Pod replacement
 ```
 
 ## 7. Issues hit & observations

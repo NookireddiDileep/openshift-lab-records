@@ -44,7 +44,7 @@
 6. **Rollback:** `oc delete ds app-ds`.
 
 ## 5. Implementation
-Manifest: [`scripts/OCP-014/app-ds.yaml`](../../scripts/OCP-014/app-ds.yaml)
+Manifest: [`scripts/DO180/OCP-014/app-ds.yaml`](../../scripts/DO180/OCP-014/app-ds.yaml)
 ```bash
 oc apply -f app-ds.yaml --dry-run=server
 oc apply -f app-ds.yaml

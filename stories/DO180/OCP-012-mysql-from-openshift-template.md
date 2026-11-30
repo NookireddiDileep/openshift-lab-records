@@ -33,7 +33,7 @@
 5. **Rollback:** `oc delete all,pvc,secret -l template=mysql-persistent-template` (⚠️ deleting the PVC deletes the data – reclaim policy `Delete`).
 
 ## 5. Implementation
-Script: [`scripts/OCP-012/mysql-from-template.sh`](../../scripts/OCP-012/mysql-from-template.sh)
+Script: [`scripts/DO180/OCP-012/mysql-from-template.sh`](../../scripts/DO180/OCP-012/mysql-from-template.sh)
 ```bash
 oc get templates -n openshift | grep -Ei "mysql|mariadb|postgres"
 oc process --parameters mysql-persistent -n openshift

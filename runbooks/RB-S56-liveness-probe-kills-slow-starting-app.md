@@ -20,13 +20,13 @@
 
 ## 2. Reproduce safely (🟢)
 
-Work only in my own project; the object is named `rca-s56-slow`. Helpers are in [`scripts/RB-S56/`](../scripts/RB-S56/) and refuse to run in `default`, `openshift-*` or `kube-*`.
+Work only in my own project; the object is named `rca-s56-slow`. Helpers are in [`scripts/runbooks/RB-S56/`](../scripts/runbooks/RB-S56/) and refuse to run in `default`, `openshift-*` or `kube-*`.
 
 I don't need a real Java app: a web server that waits 45 seconds before it starts listening behaves the same way from the kubelet's point of view.
 
 ```bash
 oc new-project rca-s56-lab        # or reuse my own lab project
-./scripts/RB-S56/break.sh         # slow-start app + an over-eager liveness probe
+./scripts/runbooks/RB-S56/break.sh         # slow-start app + an over-eager liveness probe
 ```
 
 By hand, the interesting part of the Deployment is:
@@ -110,7 +110,7 @@ Typical reasons behind a "restarts forever after deploy" ticket:
 The right tool is a **startupProbe**. While it hasn't succeeded, liveness and readiness checks are held off; once it succeeds, the tight liveness probe takes over. So start-up can be allowed a generous budget without making hang detection slow.
 
 ```bash
-./scripts/RB-S56/fix.sh
+./scripts/runbooks/RB-S56/fix.sh
 # by hand, the same thing:
 oc set probe deployment/rca-s56-slow --startup --get-url=http://:8080/ \
   --period-seconds=5 --failure-threshold=30           # 30 x 5 s = up to 150 s to start
@@ -132,7 +132,7 @@ Also check whether the real cause is resources: if `oc adm top pod` shows the co
 oc get pods -l app=rca-s56-slow -w        # one pod, goes 0/1 Running -> 1/1 Running, RESTARTS stays 0
 oc rollout status deployment/rca-s56-slow # successfully rolled out
 oc describe pod -l app=rca-s56-slow | grep -E 'Startup|Liveness|Restart Count'
-./scripts/RB-S56/verify.sh                # runs the checks above
+./scripts/runbooks/RB-S56/verify.sh                # runs the checks above
 ```
 
 Typical output (illustrative):
