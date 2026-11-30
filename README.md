@@ -31,6 +31,8 @@ Once steps 1 to 3 are clear, the rest of the repo reads as practice and evidence
 | [RCA-004 – Wrong tag, then CrashLoopBackOff](rca/RCA-004-image-tag-and-root-only-httpd.md) | Why root-only images break under OpenShift's random-UID `restricted-v2` SCC |
 | [OCP-017](stories/DO180/OCP-017-blue-green-deployment.md) / [OCP-018](stories/DO180/OCP-018-traffic-split-canary.md) – Blue-green & canary | Zero-error cutover, instant rollback and 80/20 weighted Routes |
 | [OCP-023 – HPA under load](stories/DO180/OCP-023-hpa-cpu-autoscaling.md) | Autoscaling proven with a load test, scale-up and scale-down |
+| [IR-02 – The rollback that undid itself](drills/images-and-registries/IR-02-image-trigger-rollback-undone.md) | Release through Quay + image trigger; why `oc rollout undo` got overridden and the professional rollback by digest |
+| [DO180 interview guide](reference/DO180-interview-guide.md) | 55 questions and 6 troubleshooting walkthroughs, each answered with evidence from these labs |
 
 ## Revise by category
 
@@ -127,6 +129,8 @@ Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomi
 | [IR-01–02](drills/images-and-registries/README.md) | Image and registry drills with Quay.io | Build in OpenShift and push to Quay with a robot Secret; release by moving a tag; the rollback an image trigger undid, fixed by re-tagging the ImageStream to a digest |
 
 ### Core engineering (first-principles articles)
+Series index and what's coming: [core-engineering/README.md](core-engineering/README.md).
+
 | ID | Article | What |
 |---|---|---|
 | [CE-001](core-engineering/CE-001-what-kubernetes-and-openshift-solve.md) | What Kubernetes and OpenShift actually solve | Control loops; 11 real operational problems with mechanism and limits; plain-words layer for beginners; troubleshooting checklist |
@@ -153,20 +157,23 @@ Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomi
 ```
 stories/     Jira-style tasks: requirement → plan → implementation → validation (one folder per course: DO180/ now, DO280/ next)
 rca/         Incident write-ups: problem → impact → timeline → root cause → fix → prevention
-runbooks/    Ready-to-run break-fix plans (daily); each graduates to an RCA once run
-reference/   Command banks and cheat sheets
+runbooks/    Ready-to-run break-fix plans (break.sh / fix.sh / verify.sh); each graduates to an RCA once run
+reference/   Architecture notes, decoders, command banks, quick reference, interview guide
 scenarios/   Problem-statement banks per course (RCA backlog)
 scripts/     Reusable scripts/manifests, mirroring the docs: DO180/ (stories), runbooks/, rca/ – index in scripts/README.md
-templates/   Blank templates used for every record
+templates/   Blank templates used for every record (story, RCA, runbook, architect lab)
 gitops/      GitOps labs: Argo CD manifests and step-by-step guides
-core-engineering/  First-principles articles: problem → mechanism → limits → proof (living)
+core-engineering/  First-principles articles: problem → mechanism → limits → proof (living) – index in core-engineering/README.md
 drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-06 · images-and-registries/: IR-01, IR-02)
 architect-track/   Administrator → architect: lab catalogue (AL-xxx), design docs (AD-xx), capstones, lab records
 ```
+Templates: [story](templates/STORY-TEMPLATE.md) · [RCA](templates/RCA-TEMPLATE.md) · [runbook](templates/RUNBOOK-TEMPLATE.md) · [architect lab](templates/ARCHITECT-LAB-TEMPLATE.md)
+
 
 ## Skills covered
-OpenShift administration · RBAC & authentication · networking & routes · storage ·
-operators · troubleshooting · upgrades · automation (Bash / Ansible / Python)
+**Hands-on so far (DO180 level):** pods, images and SCCs · Deployments, Jobs, DaemonSets, StatefulSets · Services, Routes, Ingress, NetworkPolicy basics · ConfigMaps, Secrets, PVCs · probes, requests/limits, HPA · rolling updates, rollbacks, image streams and triggers · builds and external registries (Quay) · layered troubleshooting with RCAs
+
+**Next (DO280 level):** authentication and RBAC · TLS routes and network security · quotas and self-service · operators · application security (SCCs, service accounts) · cluster updates
 
 ## Related repositories
 
@@ -175,5 +182,5 @@ Part of one hands-on platform-engineering portfolio. Start at my [GitHub profile
 | Repo | What's there |
 |---|---|
 | [kubernetes-labs](https://github.com/NookireddiDileep/kubernetes-labs) | Upstream Kubernetes on a K3s cluster I built myself: 13 labs, 9 break-and-fix scenarios, timed incident drills |
-| [infra-automation-lab](https://github.com/NookireddiDileep/infra-automation-lab) | One real ops scenario a day, solved in Bash, Ansible, Python and Go against the same golden tests |
+| [infra-automation-lab](https://github.com/NookireddiDileep/infra-automation-lab) | Real ops scenarios solved in Bash, Ansible, Python and Go against the same golden tests |
 | [project-arohan-ai](https://github.com/NookireddiDileep/project-arohan-ai) | AI infrastructure track: Linux internals, OpenShift vs Kubernetes, GPU scheduling, inference reliability, Prometheus SLOs |
