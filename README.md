@@ -51,7 +51,17 @@ Everything on one topic in one row: assigned stories, my own break-and-fix drill
 
 ## Index
 
-### Stories (planned work)
+### Stories (planned work), by course
+
+Each course has its own folder under [`stories/`](stories/) (scripts in the matching [`scripts/`](scripts/README.md) folder); IDs keep counting across courses. The same stories grouped by **topic**: [stories/README.md](stories/README.md).
+
+| Course | Stories | Folder | Status |
+|---|---|---|---|
+| **DO180** – application operations | OCP-001 to OCP-023 | [`stories/DO180/`](stories/DO180/) | ✅ 23 done |
+| **DO280** – cluster administration | OCP-024 onwards | `stories/DO280/` | ⏳ starting |
+
+#### DO180 – OCP-001 to OCP-023
+
 | ID | Title | Area | Status |
 |---|---|---|---|
 | [OCP-001](stories/DO180/OCP-001-bare-pod-no-self-heal.md) | Deploy app-01 as a bare Pod (no self-healing) | Workloads · Security | Done |
@@ -79,15 +89,15 @@ Everything on one topic in one row: assigned stories, my own break-and-fix drill
 | [OCP-023](stories/DO180/OCP-023-hpa-cpu-autoscaling.md) | HPA min 2 / max 5 at 60% CPU – load test, scale up and down | Autoscaling · HPA | Done |
 
 ### RCAs (incidents / break-fix)
-| ID | Title | Severity | Root cause |
-|---|---|---|---|
-| [RCA-001](rca/RCA-001-rootless-podman-subuid.md) | Rootless `podman pull` fails – no subuid/subgid ranges | Sev4 | Single UID/GID user-namespace mapping can't unpack files owned by other IDs |
-| [RCA-002](rca/RCA-002-mysql-data-loss-no-persistent-storage.md) | MySQL data lost after Pod replacement | Sev2 (simulated) | Data dir on the container's ephemeral overlay layer – no volume mounted |
-| [RCA-003](rca/RCA-003-route-unreachable-three-faults.md) | App unreachable via Route – three config faults | Sev2 | Route host typo + Route→wrong Service name + Service selector ≠ Pod labels |
-| [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | Wrong image tag, then CrashLoopBackOff | Sev3 | Case-sensitive tag `V2.0.0` vs `v2.0.0`; root-only httpd under random-UID restricted-v2 |
+| ID | Title | Severity | Root cause | Found in | Course |
+|---|---|---|---|---|---|
+| [RCA-001](rca/RCA-001-rootless-podman-subuid.md) | Rootless `podman pull` fails – no subuid/subgid ranges | Sev4 | Single UID/GID user-namespace mapping can't unpack files owned by other IDs | [OCP-010](stories/DO180/OCP-010-podman-build-push-internal-registry.md) | DO180 ch3 |
+| [RCA-002](rca/RCA-002-mysql-data-loss-no-persistent-storage.md) | MySQL data lost after Pod replacement | Sev2 (simulated) | Data dir on the container's ephemeral overlay layer – no volume mounted | [OCP-011](stories/DO180/OCP-011-mysql-database-from-docker-image.md) | DO180 ch5 |
+| [RCA-003](rca/RCA-003-route-unreachable-three-faults.md) | App unreachable via Route – three config faults | Sev2 | Route host typo + Route→wrong Service name + Service selector ≠ Pod labels | [OCP-015](stories/DO180/OCP-015-fix-app-unreachable-via-route.md) | DO180 ch4 |
+| [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | Wrong image tag, then CrashLoopBackOff | Sev3 | Case-sensitive tag `V2.0.0` vs `v2.0.0`; root-only httpd under random-UID restricted-v2 | [OCP-021](stories/DO180/OCP-021-message-survives-restarts.md) | DO180 ch3 |
 
 ### Break-fix runbooks (ready to run)
-A new one is added daily from the scenario bank. Each is a plan I run on my lab, and it graduates to an RCA once I've run it. See [runbooks/](runbooks/README.md).
+Seven runbooks from the scenario bank, each with `break.sh` / `fix.sh` / `verify.sh`: [OOMKilled under load](runbooks/RB-S18-oomkilled-memory-limit-too-low.md) · [Route 503 from a wrong `targetPort`](runbooks/RB-S28-route-503-service-targetport-mismatch.md) · [`CreateContainerConfigError`](runbooks/RB-S42-createcontainerconfigerror-missing-configmap-key.md) · [ConfigMap changed, app still old](runbooks/RB-S43-configmap-updated-app-still-old-value.md) · [Secret with a hidden newline / double base64](runbooks/RB-S44-secret-password-newline-or-double-base64.md) · [liveness probe kills a slow starter](runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) · [liveness probe checks a dependency](runbooks/RB-S57-liveness-probe-checks-dependency.md). Each is a **plan** until I run it on my lab; then it graduates to an RCA. Status: [runbooks/](runbooks/README.md).
 
 ### Scenario banks (practice backlog)
 | Bank | Scenarios |
@@ -110,7 +120,7 @@ Lab environments (shared cluster → single node → HA → multi-cluster): [LAB
 ### GitOps labs (OpenShift GitOps / Argo CD)
 Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomize, Helm, GitHub Actions, ApplicationSets, ACM/ACS. See [gitops/](gitops/README.md).
 
-### Network drills (break-and-fix, with RCA)
+### Drills (break-and-fix, with RCA)
 | ID | Drill | What |
 |---|---|---|
 | [ND-00–06](drills/networking/README.md) | Six network drills on one app | Scale to zero, selector typo, wrong targetPort, failing readiness probe, deny-all NetworkPolicy, hostname typo: each with problem statement, minute-level timeline, real outputs and RCA |
