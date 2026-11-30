@@ -43,8 +43,8 @@ Everything on one topic in one row: assigned stories, my own break-and-fix drill
 | **Networking, Routes and traffic** | [008](stories/OCP-008-imagestream-trigger-and-route.md) · [015](stories/OCP-015-fix-app-unreachable-via-route.md) · [016](stories/OCP-016-ingress-default-controller.md) · [017](stories/OCP-017-blue-green-deployment.md) · [018](stories/OCP-018-traffic-split-canary.md) | [ND-01 to ND-06](drills/networking/README.md) | [RCA-003](rca/RCA-003-route-unreachable-three-faults.md) | [Network path decoder](reference/network-path-decoder.md) | DO180 ch4 · DO280 (NetworkPolicy, TLS) |
 | **Configuration: ConfigMaps and Secrets** | [021](stories/OCP-021-message-survives-restarts.md) | — | [RB-S42](runbooks/RB-S42-createcontainerconfigerror-missing-configmap-key.md) · [RB-S43](runbooks/RB-S43-configmap-updated-app-still-old-value.md) · [RB-S44](runbooks/RB-S44-secret-password-newline-or-double-base64.md) | — | DO180 ch5 |
 | **Storage and data** | [011](stories/OCP-011-mysql-database-from-docker-image.md) · [012](stories/OCP-012-mysql-from-openshift-template.md) · [013](stories/OCP-013-copy-data-pod-to-local.md) · [019](stories/OCP-019-static-pv-pvc-nfs.md) · [020](stories/OCP-020-dynamic-storage-etherpad.md) · [022](stories/OCP-022-statefulset-3-replicas.md) | next | [RCA-002](rca/RCA-002-mysql-data-loss-no-persistent-storage.md) | — | DO180 ch5 · DO280 |
-| **Images, builds and registries** | [004](stories/OCP-004-third-party-image-etherpad.md) · [005](stories/OCP-005-container-os-vs-node-kernel.md) · [007](stories/OCP-007-own-image-openshift-build.md) · [008](stories/OCP-008-imagestream-trigger-and-route.md) · [009](stories/OCP-009-copy-images-to-registry.md) · [010](stories/OCP-010-podman-build-push-internal-registry.md) | — | [RCA-001](rca/RCA-001-rootless-podman-subuid.md) · [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | [Container runtimes](reference/container-runtimes-overview.md) · [CRI-O](reference/cri-o-container-runtime.md) | DO180 ch3, ch7 |
-| **Releases and rollouts** | [008](stories/OCP-008-imagestream-trigger-and-route.md) · [017](stories/OCP-017-blue-green-deployment.md) · [018](stories/OCP-018-traffic-split-canary.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) | — | — | DO180 ch7 |
+| **Images, builds and registries** | [004](stories/OCP-004-third-party-image-etherpad.md) · [005](stories/OCP-005-container-os-vs-node-kernel.md) · [007](stories/OCP-007-own-image-openshift-build.md) · [008](stories/OCP-008-imagestream-trigger-and-route.md) · [009](stories/OCP-009-copy-images-to-registry.md) · [010](stories/OCP-010-podman-build-push-internal-registry.md) | [IR-01, IR-02](drills/images-and-registries/README.md) | [RCA-001](rca/RCA-001-rootless-podman-subuid.md) · [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | [Container runtimes](reference/container-runtimes-overview.md) · [CRI-O](reference/cri-o-container-runtime.md) | DO180 ch3, ch7 |
+| **Releases and rollouts** | [008](stories/OCP-008-imagestream-trigger-and-route.md) · [017](stories/OCP-017-blue-green-deployment.md) · [018](stories/OCP-018-traffic-split-canary.md) | [ND-04](drills/networking/ND-04-failing-readiness-probe-rollout.md) · [IR-02](drills/images-and-registries/IR-02-image-trigger-rollback-undone.md) | — | — | DO180 ch7 |
 | **Security: SCCs and the random UID** | [004](stories/OCP-004-third-party-image-etherpad.md) · [006](stories/OCP-006-exec-without-login.md) · [021](stories/OCP-021-message-survives-restarts.md) | — | [RCA-004](rca/RCA-004-image-tag-and-root-only-httpd.md) | — | DO180 ch3 · DO280 |
 | **Platform and architecture** | — | — | — | [OpenShift architecture](reference/openshift-architecture.md) · [OpenShift vs Kubernetes](reference/openshift-vs-kubernetes-architecture.md) · [etcd quorum](reference/etcd-quorum.md) · [ARCH-001](reference/ARCH-001-upi-15-host-reference-architecture.md) · [CE-001](core-engineering/CE-001-what-kubernetes-and-openshift-solve.md) · [CE-002](core-engineering/CE-002-day-in-the-life-openshift-platform-engineer.md) | DO280 · DO380 |
 | **GitOps** | — | [GitOps labs](gitops/README.md) | — | — | DO380 |
@@ -114,6 +114,7 @@ Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomi
 | ID | Drill | What |
 |---|---|---|
 | [ND-00–06](drills/networking/README.md) | Six network drills on one app | Scale to zero, selector typo, wrong targetPort, failing readiness probe, deny-all NetworkPolicy, hostname typo: each with problem statement, minute-level timeline, real outputs and RCA |
+| [IR-01–02](drills/images-and-registries/README.md) | Image and registry drills with Quay.io | Build in OpenShift and push to Quay with a robot Secret; release by moving a tag; the rollback an image trigger undid, fixed by re-tagging the ImageStream to a digest |
 
 ### Core engineering (first-principles articles)
 | ID | Article | What |
@@ -148,7 +149,7 @@ scripts/     Reusable scripts/manifests created during the labs
 templates/   Blank templates used for every record
 gitops/      GitOps labs: Argo CD manifests and step-by-step guides
 core-engineering/  First-principles articles: problem → mechanism → limits → proof (living)
-drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-06)
+drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-06 · images-and-registries/: IR-01, IR-02)
 architect-track/   Administrator → architect: lab catalogue (AL-xxx), design docs (AD-xx), capstones, lab records
 ```
 
