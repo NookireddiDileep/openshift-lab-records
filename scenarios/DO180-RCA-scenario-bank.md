@@ -58,7 +58,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 |---|---|---|---|---|---|
 | S26 | "Application unreachable via its URL." | Route HTTP 503 / 000 | Host typo, Route → wrong Service, selector ≠ pod labels | 🟢 | Done → [RCA-003](../rca/RCA-003-route-unreachable-three-faults.md) |
 | S27 | "Route gives 503, pods are Running." | `oc get endpoints` → `<none>` | Service selector doesn't match the pod labels | 🟢 | Part of RCA-003 |
-| S28 | "Route gives 502/503, endpoints exist." | Endpoints listed; curl to the pod port fails | Service `targetPort` ≠ container port | 🟢 | |
+| S28 | "Route gives 502/503, endpoints exist." | Endpoints listed; curl to the pod port fails | Service `targetPort` ≠ container port | 🟢 | 📋 Runbook → [RB-S28](../runbooks/RB-S28-route-503-service-targetport-mismatch.md) |
 | S29 | "`curl localhost` inside the pod works, but not through the Service." | Connection refused on the pod IP | App bound to `127.0.0.1` instead of `0.0.0.0` | 🟢 | |
 | S30 | "Every 3rd–4th request fails." | Intermittent errors | One replica broken and no readiness probe, so it stays in the endpoints | 🟢 | |
 | S31 | "New route returns 503 for a few seconds after creation." | Brief 503, then 200 | Router reload interval (expected) | 🟢 | Seen in [OCP-017](../stories/OCP-017-blue-green-deployment.md) |
