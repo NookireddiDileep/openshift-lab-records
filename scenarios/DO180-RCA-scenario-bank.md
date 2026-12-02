@@ -88,7 +88,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S50 | "All DB data was lost after a pod restart." | Empty DB | Data on the container layer / emptyDir, no PVC | 🟢 | Done → [RCA-002](../rca/RCA-002-mysql-data-loss-no-persistent-storage.md) |
 | S51 | "Permission denied writing to the NFS volume." | Write fails; files owned by `nobody` | root_squash / GID squash on the export, export permissions | 🟡 | Seen in [OCP-019](../stories/DO180/OCP-019-static-pv-pvc-nfs.md) |
 | S52 | "The static PV won't bind to my PVC." | PVC Pending, PV Available | Mismatch in size / accessMode / `storageClassName` / claimRef | 🟡 | |
-| S53 | "The app crashes with 'No space left on device'." | Write errors | PVC full → expand the PVC (if `allowVolumeExpansion`) or clean up | 🟡 | |
+| S53 | "The app crashes with 'No space left on device'." | Write errors | PVC full → expand the PVC (if `allowVolumeExpansion`) or clean up | 🟡 | 📋 Runbook → [RB-S53](../runbooks/RB-S53-pvc-full-no-space-left-on-device.md) |
 | S54 | "We deleted the StatefulSet and the storage bill didn't drop." | PVCs still Bound | StatefulSet PVCs are retained by design | 🟢 | |
 | S55 | "Only web-0 is running; web-1 and web-2 never start." | web-0 not Ready | OrderedReady policy waits for each pod to be Ready | 🟢 | |
 
