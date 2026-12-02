@@ -128,7 +128,7 @@ Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomi
 |---|---|---|
 | [ND-00–06](drills/networking/README.md) | Six network drills on one app | Scale to zero, selector typo, wrong targetPort, failing readiness probe, deny-all NetworkPolicy, hostname typo: each with problem statement, minute-level timeline, real outputs and RCA |
 | [IR-01–02](drills/images-and-registries/README.md) | Image and registry drills with Quay.io | Build in OpenShift and push to Quay with a robot Secret; release by moving a tag; the rollback an image trigger undid, fixed by re-tagging the ImageStream to a digest |
-| [KH-01](drills/kustomize-helm/README.md) | Kustomize and Helm drills | One base, dev and prod overlays (`namePrefix`, labels, replicas, patches, ConfigMap generator with hash rollout); the Route that `namePrefix` broke (503), fixed with a `nameReference` configuration |
+| [KH-01–03](drills/kustomize-helm/README.md) | Kustomize and Helm drills | One base, dev/prod overlays and the Route that `namePrefix` broke (503); a Helm upgrade that failed but didn't roll back; a public chart crash-looping under the restricted-v2 SCC, fixed through values instead of `anyuid` |
 
 ### Core engineering (first-principles articles)
 Series index and what's coming: [core-engineering/README.md](core-engineering/README.md).
