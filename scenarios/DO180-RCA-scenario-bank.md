@@ -99,7 +99,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | S56 | "A Java app restarts forever right after deploy." | Liveness failures before startup completes | No startupProbe / `initialDelaySeconds` too short | 🟢 | 📋 Runbook → [RB-S56](../runbooks/RB-S56-liveness-probe-kills-slow-starting-app.md) |
 | S57 | "During a DB outage, all frontend pods restarted too." | Mass restarts | Liveness probe checks a dependency → it should check only the process itself | 🟢 | 📋 Runbook → [RB-S57](../runbooks/RB-S57-liveness-probe-checks-dependency.md) |
 | S58 | "Pods are Running but 0/1 Ready and the route gives 503." | Readiness failing | Wrong probe path or port | 🟢 | |
-| S59 | "The new pod has been Pending for 20 minutes." | `Insufficient cpu/memory` | Requests larger than free capacity on any node | 🟢 | |
+| S59 | "The new pod has been Pending for 20 minutes." | `Insufficient cpu/memory` | Requests larger than free capacity on any node | 🟢 | 📋 Runbook → [RB-S59](../runbooks/RB-S59-pod-pending-insufficient-cpu.md) |
 | S60 | "Pod Pending: `didn't match node selector`." | `0/N nodes are available` | nodeSelector/affinity with no matching node; taints without tolerations | 🟢 | |
 | S61 | "HPA isn't scaling: TARGETS shows `<unknown>`." | `<unknown>/60%` | No CPU requests on the containers / metrics not available yet | 🟢 | |
 | S62 | "Load dropped an hour ago, but there are still 5 replicas." | HPA not scaling down | 5-minute scale-down stabilization (expected) | 🟢 | Seen in [OCP-023](../stories/DO180/OCP-023-hpa-cpu-autoscaling.md) |
