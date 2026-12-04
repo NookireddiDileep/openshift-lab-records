@@ -106,6 +106,7 @@ Seven runbooks from the scenario bank, each with `break.sh` / `fix.sh` / `verify
 | Bank | Scenarios |
 |---|---|
 | [DO180 – real-world problem statements](scenarios/DO180-RCA-scenario-bank.md) | 77 break-fix scenarios across Ch 1–7, each to become an RCA |
+| [DO280 – real-world problem statements](scenarios/DO280-RCA-scenario-bank.md) | 80 admin scenarios (P01–P80) across Ch 1–9: Kustomize, Helm, OAuth/RBAC, TLS and NetworkPolicy, LoadBalancer, quotas and project templates, operators, SCC/ServiceAccounts/CronJobs, updates |
 
 ### 🏗️ Architect Track (administrator → architect)
 My long-term path to OpenShift architect: every lab is built, broken, fixed and explained on a real cluster, with an RCA and an architect view. See [architect-track/](architect-track/README.md).
