@@ -2,6 +2,8 @@
 
 Hands-on drills with an **external registry (Quay.io)** and a real OpenShift 4.19 cluster. Each one follows the same eight sections as the [network drills](../networking/README.md): problem statement, detailed description, lab setup, execution summary, observations, results, RCA, learnings.
 
+**Background:** how images, tags, digests and the registry API work under the hood → [Container images and OCI, from scratch](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/reference/R13-container-images-and-oci.md) in kubernetes-labs.
+
 ## The path these drills cover
 
 ```text

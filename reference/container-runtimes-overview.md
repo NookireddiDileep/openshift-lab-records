@@ -1,6 +1,8 @@
 # Container runtimes: the complete map
 
 > Concept note in my own words (November 2026). "Container runtime" can mean the tool you type commands into, the daemon the kubelet talks to, or the small program that actually creates the container. This note sorts them by layer.
+>
+> **Before this:** what the image itself is (layers, manifests, digests, registries) → [Container images and OCI, from scratch](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/reference/R13-container-images-and-oci.md) in kubernetes-labs.
 
 ## The layers
 
