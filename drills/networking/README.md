@@ -43,6 +43,7 @@ Every drill follows the same eight sections, written so a newcomer can follow it
 | [ND-04](ND-04-failing-readiness-probe-rollout.md) | Bad readiness probe in a release | **200** (no impact) | Probe URL returns 404 | Readiness stops a bad release safely; `oc rollout undo` |
 | [ND-05](ND-05-deny-all-networkpolicy-timeout.md) | Deny-all NetworkPolicy | Inside: **timeout**; outside: 200 | Policy drops pod-to-pod traffic | Timeout = silent drop; same YAML behaves differently on a HostNetwork router |
 | [ND-06](ND-06-hostname-typo-dns-vs-router.md) | Hostname typo | DNS error **or** 503 | Wildcard DNS | A 503 can be just a mistyped URL; check the host first |
+| [ND-07](ND-07-hostnetwork-router-networkpolicy-same-node.md) | Deny-all that passed by accident | **200** under deny-all, then **503** with the usual allow | HostNetwork router on the same node as one replica; across nodes its traffic comes from the node | Allow the `host-network` policy group too; test with the app on a node without a router |
 
 ## The error map I built from these drills
 

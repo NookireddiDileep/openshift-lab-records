@@ -1,3 +1,5 @@
+> **Update (2026-12-07):** the "router traffic got through deny-all" result is explained and corrected in [ND-07](ND-07-hostnetwork-router-networkpolicy-same-node.md): it happened because the HostNetwork router shared a node with an app pod. Across nodes, deny-all does block the router, and the `ingress` allow rule alone is not enough – allow the `host-network` policy group as well.
+
 # ND-05 – A "deny all" NetworkPolicy: the silent failure (timeout)
 
 | Quick facts | |

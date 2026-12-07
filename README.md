@@ -124,10 +124,15 @@ Lab environments (shared cluster → single node → HA → multi-cluster): [LAB
 ### GitOps labs (OpenShift GitOps / Argo CD)
 Step-by-step labs from first install to multi-cluster delivery: Argo CD, Kustomize, Helm, GitHub Actions, ApplicationSets, ACM/ACS. See [gitops/](gitops/README.md).
 
+### Build labs (complete apps, every command and error kept)
+| Lab | What |
+|---|---|
+| [Full app, 10 layers](labs/full-app-10-layers.md) | One application built layer by layer – Deployment/Service/Route, ConfigMap, Secret, PVC, probes, HPA/PDB, edge TLS, NetworkPolicy, ServiceAccount/RBAC, quota/LimitRange, YAML export – with real outputs and the four problems hit on the way. Index: [labs/](labs/README.md) |
+
 ### Drills (break-and-fix, with RCA)
 | ID | Drill | What |
 |---|---|---|
-| [ND-00–06](drills/networking/README.md) | Six network drills on one app | Scale to zero, selector typo, wrong targetPort, failing readiness probe, deny-all NetworkPolicy, hostname typo: each with problem statement, minute-level timeline, real outputs and RCA |
+| [ND-00–07](drills/networking/README.md) | Seven network drills on one app | Scale to zero, selector typo, wrong targetPort, failing readiness probe, deny-all NetworkPolicy, hostname typo, deny-all that passed by accident (HostNetwork router): each with problem statement, minute-level timeline, real outputs and RCA |
 | [IR-01–02](drills/images-and-registries/README.md) | Image and registry drills with Quay.io | Build in OpenShift and push to Quay with a robot Secret; release by moving a tag; the rollback an image trigger undid, fixed by re-tagging the ImageStream to a digest |
 | [KH-01–03](drills/kustomize-helm/README.md) | Kustomize and Helm drills | One base, dev/prod overlays and the Route that `namePrefix` broke (503); a Helm upgrade that failed but didn't roll back; a public chart crash-looping under the restricted-v2 SCC, fixed through values instead of `anyuid` |
 | [AU-01](drills/authentication/README.md) | Authentication drills | HTPasswd provider appended next to LDAP (backup, server dry run, JSON patch); real user Forbidden despite the group (old token); deleted user re-created because the OAuth pod hadn't reloaded |
@@ -171,7 +176,8 @@ scripts/     Reusable scripts/manifests, mirroring the docs: DO180/ (stories), r
 templates/   Blank templates used for every record (story, RCA, runbook, architect lab)
 gitops/      GitOps labs: Argo CD manifests and step-by-step guides
 core-engineering/  First-principles articles: problem → mechanism → limits → proof (living) – index in core-engineering/README.md
-drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-06 · images-and-registries/: IR-01, IR-02)
+labs/              Complete build labs with every command, output and error (full-app-10-layers)
+drills/            My own break-and-fix drills by category (networking/: ND-00 to ND-07 · images-and-registries/: IR-01, IR-02)
 architect-track/   Administrator → architect: lab catalogue (AL-xxx), design docs (AD-xx), capstones, lab records
 ```
 Templates: [story](templates/STORY-TEMPLATE.md) · [RCA](templates/RCA-TEMPLATE.md) · [runbook](templates/RUNBOOK-TEMPLATE.md) · [architect lab](templates/ARCHITECT-LAB-TEMPLATE.md)
