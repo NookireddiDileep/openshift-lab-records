@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-web
+  labels:
+    app: hello-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-web          # must match the pod template labels below
+  template:
+    metadata:
+      labels:
+        app: hello-web        # the Service selects pods by this label
+    spec:
+      containers:
+      - name: hello-web
+        image: registry.access.redhat.com/ubi9/httpd-24:latest
+        ports:
+        - name: http
+          containerPort: 8080 # UBI httpd listens on 8080 (non-root friendly)
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 3
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 10
