@@ -27,10 +27,13 @@ spec:
           limits:
             memory: 256Mi
         readinessProbe:
-          httpGet:
-            path: /
+          # httpGet on "/" fails: with no index.html, httpd serves its
+          # welcome page with HTTP 403, and probes need 200-399.
+          # A TCP check proves the port is accepting connections.
+          tcpSocket:
             port: 8080
           initialDelaySeconds: 3
+          periodSeconds: 5
         livenessProbe:
           tcpSocket:
             port: 8080
