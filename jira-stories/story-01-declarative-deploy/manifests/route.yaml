@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: hello-web
+  labels:
+    app: hello-web
+spec:
+  # host: leave out and OpenShift generates hello-web-<project>.<apps domain>
+  to:
+    kind: Service
+    name: hello-web           # the Service above
+  port:
+    targetPort: http          # the Service port NAME
+  tls:
+    termination: edge         # HTTPS at the router, using the cluster's default cert
+    insecureEdgeTerminationPolicy: Redirect

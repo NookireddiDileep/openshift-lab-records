@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-web
+  labels:
+    app: hello-web
+spec:
+  type: ClusterIP
+  selector:
+    app: hello-web            # sends traffic to pods with this label
+  ports:
+  - name: http
+    port: 8080                # port the Service listens on inside the cluster
+    targetPort: 8080          # port on the pod (containerPort)
+    protocol: TCP
