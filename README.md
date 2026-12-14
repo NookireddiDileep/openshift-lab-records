@@ -8,6 +8,8 @@ commands, evidence, and lessons learned.
 > All hostnames, IPs, URLs, usernames and tokens are **sanitised**.
 > These are my own write-ups – not Red Hat course material.
 
+> 🧭 **Where this fits:** layers **4–5** (OpenShift → platform engineering) of my [platform skill stack, from Linux internals to AI infrastructure](https://github.com/NookireddiDileep/NookireddiDileep#the-roadmap-behind-every-repo). Container and Kubernetes internals (layers 1–3) are in [kubernetes-labs](https://github.com/NookireddiDileep/kubernetes-labs).
+
 ## 🧭 New to OpenShift? Read in this order
 
 | Step | Read | Why first |
