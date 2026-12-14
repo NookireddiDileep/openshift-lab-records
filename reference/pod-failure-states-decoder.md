@@ -287,6 +287,8 @@ Upstream Kubernetes evidence (K3s, `kubectl`): [Scenario 01 CrashLoopBackOff](ht
 
 ## 11. OOMKilled
 
+> 🔬 **Under the hood:** the kernel side of `OOMKilled`, reproduced by hand with a 100 MB cgroup (exit 137, `memory.events`, `dmesg`): [Lab 02: memory limits and the OOM killer](https://github.com/NookireddiDileep/kubernetes-labs/blob/main/06-container-internals/labs/lab-02-cgroups-oom-killer/README.md) (kubernetes-labs).
+
 **Plain-language version:** the cook needed **more desk space** than the desk allowed, so management removed them.
 
 **What's really happening:** the container's processes used more memory than its **cgroup limit** (`resources.limits.memory`). The Linux kernel's **OOM killer** chose a process inside that cgroup and sent **SIGKILL** → exit code **137**, reason `OOMKilled`. This happens even if the node has lots of free memory. (If the **node** runs out instead, the kernel OOM killer or kubelet **eviction** acts at node level, see [§14](#14-evicted).)
