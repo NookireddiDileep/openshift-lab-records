@@ -29,6 +29,32 @@ OpenShift works the same way:
 
 So when you run `oc apply -f app.yaml`, you are not *running* anything. You are **filing a form**. Controllers do the running.
 
+### Coming from RHEL? An object is like a systemd unit file
+
+If you know Linux administration, the closest match is not a plain file in `/etc` but a **systemd unit file**: a written description of what you want, which systemd then works to keep true.
+
+| RHEL world | OpenShift object world |
+| --- | --- |
+| A file describing what you want (`/etc/systemd/system/httpd.service`) | An **object** (for example a Deployment's YAML) |
+| The directory it lives in | The **namespace / project** |
+| The file's type (unit file, config file) | The object's **kind** (Deployment, Service, Route…) |
+| File details: owner, timestamps, inode | **metadata**: name, uid, creationTimestamp, labels |
+| `chmod` and file ownership | **RBAC**: who may read or change which kinds |
+| `cat` / `vi` the file | `oc get -o yaml` / `oc edit` |
+| `visudo` checks the syntax before saving | The **API server** checks every change before storing it |
+| The filesystem on disk | **etcd**, which even stores objects under path-like keys (`/registry/deployments/<namespace>/<name>`) |
+| systemd keeping a service running (`Restart=always`) | A **controller** watching the object and fixing reality |
+| `systemctl status httpd` | The object's **`status`** section |
+
+**Where the comparison breaks: four differences worth knowing**
+
+1. **A plain config file is passive; an object is watched.** Edit `httpd.conf` and nothing happens until someone restarts httpd. Change an object and a controller notices within moments and acts, with nobody running a command. Even systemd only reacts to crashes; controllers also fix drift, such as a pod someone deleted.
+2. **One object holds both halves.** A file holds only what you wrote. An object holds `spec` (what you wrote) **and** `status` (what the cluster reports), as if the `systemctl status` output were saved inside the unit file and kept up to date.
+3. **Nobody edits etcd directly**, the way root can open any file. Every change goes through the API server, which checks who you are, whether you're allowed, and whether the change is valid.
+4. **Two people editing at once can't silently overwrite each other.** Every object carries a `resourceVersion`. If someone changed it after you read it, your save is rejected and you must re-read it. With files, the last save wins.
+
+**In one line:** an object is like a unit file that is checked before it's saved, kept in a shared database, and watched by systemd-like controllers that also write the current state back into it.
+
 ---
 
 ## 2. What every object looks like
