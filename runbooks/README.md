@@ -1,6 +1,6 @@
 # Break-fix runbooks (ready to run)
 
-One runbook per scenario from the [DO180 scenario bank](../scenarios/DO180-RCA-scenario-bank.md), added as I work through the bank.
+One runbook per scenario from the [DO180](../scenarios/DO180-RCA-scenario-bank.md) and [DO280](../scenarios/DO280-RCA-scenario-bank.md) scenario banks, added as I work through them.
 
 Each runbook is a **plan for my lab**: how to break it safely, the triage path, the fix, the verification and the interview answer. It is **not** a record of something I've done. When I run it on my OpenShift lab cluster and capture the real output, it graduates to an RCA in [`rca/`](../rca/) and its status here becomes ✅.
 
@@ -22,3 +22,4 @@ Each runbook is a **plan for my lab**: how to break it safely, the triage path, 
 | [RB-S60](RB-S60-pod-pending-node-selector-and-taints.md) | [S60](../scenarios/DO180-RCA-scenario-bank.md) – new pod Pending: `didn't match Pod's node affinity/selector` (nodeSelector matches no node; taints without tolerations) | Scheduling · node labels/taints · node-level Linux (Ch 6) | 🟢 | 📋 |
 | [RB-S46](RB-S46-pvc-pending-wrong-storageclass.md) | [S46](../scenarios/DO180-RCA-scenario-bank.md) – PVC stuck in Pending (StorageClass name does not exist / no default class) | Storage · StorageClass · events (Ch 5) | 🟢 | 📋 |
 | [RB-S58](RB-S58-readiness-probe-wrong-path-route-503.md) | [S58](../scenarios/DO180-RCA-scenario-bank.md) – pods Running but 0/1 Ready and the Route gives 503 (readiness probe checks a path the app doesn't serve) | Probes · endpoints · Routes · node-level Linux (Ch 4/6) | 🟢 | 📋 |
+| [RB-P50](RB-P50-quota-must-specify-limits-no-pods.md) | [P50](../scenarios/DO280-RCA-scenario-bank.md) – Deployment created but no pods appear (`FailedCreate`: the project quota requires explicit requests and limits) | Quotas · admission · node-level contrast (DO280 Ch 6) | 🟡 | 📋 |
