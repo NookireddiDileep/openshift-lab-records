@@ -92,7 +92,7 @@ Numbering continues the [DO180 bank](DO180-RCA-scenario-bank.md) with a `P` pref
 | # | Problem statement (as reported) | What you'll see | Likely root cause(s) | Lab | Status |
 |---|---|---|---|---|---|
 | P49 | "Deployment created, but no pods appear." | ReplicaSet events: `exceeded quota` | Project quota exhausted | 🟢 | |
-| P50 | "Pods rejected: *must specify limits.memory*." | `FailedCreate` on the ReplicaSet | Quota on limits exists but no LimitRange default and no limits in the pod | 🟢 | |
+| P50 | "Pods rejected: *must specify limits.memory*." | `FailedCreate` on the ReplicaSet | Quota on limits exists but no LimitRange default and no limits in the pod | 🟢 | 📋 Runbook → [RB-P50](../runbooks/RB-P50-quota-must-specify-limits-no-pods.md) |
 | P51 | "Pod rejected: *maximum memory usage per Container is 1Gi*." | `FailedCreate` | Request/limit above the LimitRange `max` | 🟢 | |
 | P52 | "Our team has quota left in each project, but new pods are still refused." | `exceeded quota: <crq-name>` | ClusterResourceQuota across the team's projects is exhausted | 🟡 | |
 | P53 | "ClusterResourceQuota shows 0 used – it isn't counting anything." | `oc describe clusterresourcequota` empty | Label selector doesn't match the projects (label on wrong object / typo) | 🟡 | |
