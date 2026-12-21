@@ -36,7 +36,7 @@ Each one becomes an **RCA** in [`rca/`](../rca/), written with the [RCA template
 | # | Problem statement (as reported) | What you'll see | Likely root cause(s) | Lab | Status |
 |---|---|---|---|---|---|
 | S10 | "A new deployment isn't starting: ImagePullBackOff." | `manifest unknown` in the events | Typo in the tag, or the tag is case-sensitive | 🟢 | Done → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
-| S11 | "The image from our private registry won't pull." | `unauthorized: authentication required` | No pull secret, or the secret isn't linked to the ServiceAccount (`oc secrets link default <s> --for=pull`) | 🟡 | |
+| S11 | "The image from our private registry won't pull." | `unauthorized: authentication required` | No pull secret, or the secret isn't linked to the ServiceAccount (`oc secrets link default <s> --for=pull`) | 🟡 | 📋 Runbook → [RB-S11](../runbooks/RB-S11-imagepullbackoff-private-registry-pull-secret.md) |
 | S12 | "The image name works on my laptop but not on the cluster." | `ErrImagePull`, short-name resolution error / registry unreachable | Unqualified image name; registry blocked; proxy | 🟢 | |
 | S13 | "Pulls from Docker Hub started failing this morning." | `toomanyrequests` | Docker Hub rate limit → mirror to an internal registry or Quay | 🔴 | |
 | S14 | "Works on Docker / plain K8s, CrashLoopBackOff on OpenShift." | `Permission denied` / `bind: port 80` in `logs --previous` | Image assumes root or a fixed UID; restricted-v2 assigns a random UID | 🟢 | Done → [RCA-004](../rca/RCA-004-image-tag-and-root-only-httpd.md) |
