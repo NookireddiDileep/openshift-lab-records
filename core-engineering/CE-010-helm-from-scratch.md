@@ -739,7 +739,7 @@ The **Template object itself is still part of OpenShift**. What Red Hat has stop
 
 ```bash
 oc get configs.samples.operator.openshift.io cluster -o jsonpath='{.spec.managementState}{"\n"}'
-oc get templates -n openshift | wc -l
+oc get templates -n openshift --no-headers | wc -l   # count templates, not lines
 ```
 
 **In practice:** learn templates well enough to use the shipped ones, read old ones and customise the project request template. Package new apps with Helm.
